@@ -1,3 +1,4 @@
+import type { DebugId } from '../DebugProviderTypes/DebugProviderTypes.ts'
 import type { PausedInfo2 } from '../PausedInfo2/PausedInfo2.ts'
 import * as Assert from '../Assert/Assert.ts'
 import { createScriptMap } from '../CreateScriptMap/CreateScriptMap.ts'
@@ -7,7 +8,7 @@ import * as GetCallStack from '../GetCallStack/GetCallStack.ts'
 import * as GetDebugPausedMessage from '../GetDebugPausedMessage/GetDebugPausedMessage.ts'
 import * as GetScopeChain from '../GetScopeChain/GetScopeChain.ts'
 
-export const getPausedInfo2 = async (debugId: any, maxDescriptionLength: number): Promise<PausedInfo2> => {
+export const getPausedInfo2 = async (debugId: DebugId, maxDescriptionLength: number): Promise<PausedInfo2> => {
   const callFrames = await ExtensionHostDebug.getCallStack(debugId)
   const callStack = GetCallStack.getCallStack(callFrames)
   const { data, reason } = await ExtensionHostDebug.getPausedStatus(debugId)

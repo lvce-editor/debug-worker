@@ -1,10 +1,12 @@
+import type { ScopeCache } from '../DebugProviderTypes/DebugProviderTypes.ts'
+import type { DebugId } from '../DebugProviderTypes/DebugProviderTypes.ts'
 import type { ScopeChainItem } from '../ScopeChainItem/ScopeChainItem.ts'
 import * as GetInnerChildScopeChain from '../GetInnerChildScopeChain/GetInnerChildScopeChain.ts'
 
 export const getChildScopeChain = async (
-  cache: any,
+  cache: ScopeCache,
   index: number,
-  debugId: any,
+  debugId: DebugId,
   scopeChain: readonly ScopeChainItem[],
   maxDescriptionLength: number,
 ): Promise<readonly ScopeChainItem[]> => {

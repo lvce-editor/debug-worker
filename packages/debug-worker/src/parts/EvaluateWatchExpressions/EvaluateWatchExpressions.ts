@@ -1,7 +1,12 @@
+import type { DebugId } from '../DebugProviderTypes/DebugProviderTypes.ts'
 import type { WatchExpression } from '../WatchExpression/WatchExpression.ts'
 import { evaluateWatchExpression } from '../EvaluateWatchExpression/EvaluateWatchExpression.ts'
 
-export const evaluateWatchExpressions = async (debugId: any, callFrameId: any, watchExpressions: readonly WatchExpression[]): Promise<readonly WatchExpression[]> => {
+export const evaluateWatchExpressions = async (
+  debugId: DebugId,
+  callFrameId: string | number,
+  watchExpressions: readonly WatchExpression[],
+): Promise<readonly WatchExpression[]> => {
   const results = await Promise.all(
     watchExpressions.map(async (expression) => {
       try {

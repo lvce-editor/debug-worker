@@ -26,41 +26,11 @@ test('handleDelete removes watch expression at current index', async () => {
   expect(result.watchExpressions[0].expression).toBe('x')
 })
 
-test('handleDelete does nothing when current row is not a watch expression', async () => {
-  const state: RunAndDebugState = createDefaultState()
-  const stateWithExpandedWatch: RunAndDebugState = {
-    ...state,
-    selectedIndex: 0, // Index of the section heading
-    watchExpanded: true,
-  }
-
-  const result = await handleDelete(stateWithExpandedWatch)
-
-  expect(result).toBe(stateWithExpandedWatch)
-})
-
-test('handleDelete does nothing when selected index is out of bounds', async () => {
-  const state: RunAndDebugState = createDefaultState()
-  const stateWithExpandedWatch: RunAndDebugState = {
-    ...state,
-    selectedIndex: 999, // Out of bounds index
-    watchExpanded: true,
-  }
-
-  const result = await handleDelete(stateWithExpandedWatch)
-
-  expect(result).toBe(stateWithExpandedWatch)
-})
-
-test('handleDelete does nothing when no watch expressions exist', async () => {
-  const state: RunAndDebugState = createDefaultState()
-  const stateWithExpandedWatch: RunAndDebugState = {
-    ...state,
-    selectedIndex: 1, // Index where a watch expression would be if it existed
-    watchExpanded: true,
-  }
-
-  const result = await handleDelete(stateWithExpandedWatch)
-
-  expect(result).toBe(stateWithExpandedWatch)
+test.each([
+  { name: 'the selected row is the section heading', selectedIndex: 0 },
+  { name: 'the selected row is out of bounds', selectedIndex: 999 },
+  { name: 'there are no watch expressions', selectedIndex: 1 },
+] as const)('handleDelete does nothing when $name', async ({ selectedIndex }) => {
+  const state: RunAndDebugState = { ...createDefaultState(), selectedIndex, watchExpanded: true }
+  expect(await handleDelete(state)).toBe(state)
 })

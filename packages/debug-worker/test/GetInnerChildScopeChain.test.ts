@@ -37,11 +37,12 @@ const mockExtensionHost = MockRpc.create({
 ExtensionHost.set(createExtensionHostProviderMock(mockExtensionHost.invoke))
 
 test('should return cached value if available', async () => {
+  const cachedScope = { indent: 0, key: 'test', objectId: '', type: 3, value: 'cached', valueType: 'string' }
   const cache = {
-    'test-object-id': [{ key: 'test', type: 3, value: 'cached' }],
+    'test-object-id': [cachedScope],
   }
   const result = await getInnerChildScopeChain(cache, 'debug-id', 'test-object-id', 0, 100)
-  expect(result).toEqual([{ key: 'test', type: 3, value: 'cached' }])
+  expect(result).toEqual([cachedScope])
 })
 
 test('should get properties and create scope chain', async () => {

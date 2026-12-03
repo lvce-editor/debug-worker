@@ -1,10 +1,11 @@
+import type { DebugId } from '../DebugProviderTypes/DebugProviderTypes.ts'
 import type { WatchExpression } from '../WatchExpression/WatchExpression.ts'
 import * as DebugState from '../DebugState/DebugState.ts'
 import { evaluateWatchExpressions } from '../EvaluateWatchExpressions/EvaluateWatchExpressions.ts'
 
 const getNewWatchExpressions = async (
-  debugId: any,
-  callFrameId: any,
+  debugId: DebugId,
+  callFrameId: string | number,
   debugState: number,
   watchExpressions: readonly WatchExpression[],
 ): Promise<readonly WatchExpression[]> => {
@@ -16,8 +17,8 @@ const getNewWatchExpressions = async (
 }
 
 export const getNewWatchExpressionsAccept = async (
-  debugId: any,
-  callFrameId: any,
+  debugId: DebugId,
+  callFrameId: string | number,
   debugState: number,
   watchExpressions: readonly WatchExpression[],
   editingValue: string,

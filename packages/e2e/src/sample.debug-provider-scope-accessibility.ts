@@ -1,14 +1,15 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'sample.debug-provider-scope'
+export const name = 'sample.debug-provider-scope-accessibility'
 
+// Skip reason: Requires the integrated debugger and its sample debug-provider extension.
 export const skip = 1
 
-export const test: Test = async ({ expect, Extension, FileSystem, Locator, SideBar, Workspace }) => {
+export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, SideBar }) => {
   // arrange
   await SideBar.open('Explorer')
   const tmpDir = await FileSystem.getTmpDir()
-  await Workspace.setPath(tmpDir)
+  await Command.execute('Workspace.setUri', tmpDir)
   const extensionUrl = new URL(`../fixtures/${name}`, import.meta.url).href
   await Extension.addWebExtension(extensionUrl)
 

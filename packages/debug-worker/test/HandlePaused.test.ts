@@ -7,7 +7,7 @@ import * as DebugState from '../src/parts/DebugState/DebugState.ts'
 import { handlePaused, togglePause } from '../src/parts/HandlePaused/HandlePaused.ts'
 import { setExtensionHostProviderMock } from './MockExtensionHost.ts'
 
-const setupMocks = async (invokeImpl: (method: string) => Promise<any>): Promise<void> => {
+const setupMocks = async (invokeImpl: (method: string) => unknown): Promise<void> => {
   const mockRpc = MockRpc.create({
     commandMap: {},
     invoke: invokeImpl,
@@ -17,7 +17,7 @@ const setupMocks = async (invokeImpl: (method: string) => Promise<any>): Promise
 }
 
 test.skip('handlePaused updates state correctly', async () => {
-  await setupMocks((method: string): any => {
+  await setupMocks((method: string): unknown => {
     if (method === 'ExtensionHostDebug.getProperties') {
       return {
         result: {
@@ -30,13 +30,7 @@ test.skip('handlePaused updates state correctly', async () => {
         },
       }
     }
-    if (method === 'ExtensionHostManagement.activateByEvent') {
-      return
-    }
-    if (method === 'Run And Debug.handleScriptParsed') {
-      return
-    }
-    if (method === 'Run And Debug.handlePaused') {
+    if (method === 'ExtensionHostManagement.activateByEvent' || method === 'Run And Debug.handleScriptParsed' || method === 'Run And Debug.handlePaused') {
       return
     }
     if (method === 'ExtensionHostDebug.evaluate') {
@@ -78,17 +72,14 @@ test.skip('handlePaused updates state correctly', async () => {
 })
 
 test('togglePause switches between pause and resume', async () => {
-  await setupMocks((method: string): any => {
-    if (method === 'ExtensionHostDebug.pause' || method === 'ExtensionHostDebug.resume') {
-      return
-    }
-    if (method === 'ExtensionHostManagement.activateByEvent') {
-      return
-    }
-    if (method === 'Run And Debug.handleScriptParsed') {
-      return
-    }
-    if (method === 'Run And Debug.handlePaused') {
+  await setupMocks((method: string): unknown => {
+    if (
+      method === 'ExtensionHostDebug.pause' ||
+      method === 'ExtensionHostDebug.resume' ||
+      method === 'ExtensionHostManagement.activateByEvent' ||
+      method === 'Run And Debug.handleScriptParsed' ||
+      method === 'Run And Debug.handlePaused'
+    ) {
       return
     }
     if (method === 'ExtensionHostDebug.evaluate') {

@@ -258,7 +258,7 @@ export const tokenizeValue = (input: string): string[] => {
       current = readString(input, current, tokens)
     } else if (isDigit(char)) {
       current = readNumber(input, current, tokens)
-    } else if (isLetter(char) || char === '_' || char === '$') {
+    } else if (char === '_' || char === '$' || isLetter(char)) {
       current = readIdentifier(input, current, tokens)
     } else if (char === '/' && current + 1 < input.length && (input[current + 1] === '/' || input[current + 1] === '*')) {
       current = readComment(input, current, tokens)

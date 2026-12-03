@@ -1,10 +1,13 @@
+import type { DebugCallFrame, DebugPausedStatus, DebugProperties } from '../DebugProviderTypes/DebugProviderTypes.ts'
+import type { DebugId } from '../DebugProviderTypes/DebugProviderTypes.ts'
+import type { ExpressionResult } from '../ExpressionResult/ExpressionResult.ts'
 import type { ParsedScript } from '../ParsedScript/ParsedScript.ts'
 import * as Assert from '../Assert/Assert.ts'
 import * as ExecuteProvider from '../ExecuteProvider/ExecuteProvider.ts'
 import { getDebugEvent } from '../GetDebugEvent/GetDebugEvent.ts'
 
-export const listProcesses = async (debugId: any): Promise<readonly any[]> => {
-  const processes = await ExecuteProvider.executeProvider({
+export const listProcesses = async (debugId: DebugId): Promise<readonly unknown[]> => {
+  const processes: readonly unknown[] = await ExecuteProvider.executeProvider({
     event: getDebugEvent(debugId),
     method: 'ExtensionHostDebug.listProcesses',
     params: [debugId],
@@ -13,7 +16,7 @@ export const listProcesses = async (debugId: any): Promise<readonly any[]> => {
   return processes
 }
 
-export const resume = (debugId: any): Promise<void> => {
+export const resume = (debugId: DebugId): Promise<void> => {
   return ExecuteProvider.executeProvider({
     event: getDebugEvent(debugId),
     method: 'ExtensionHostDebug.resume',
@@ -21,7 +24,7 @@ export const resume = (debugId: any): Promise<void> => {
   })
 }
 
-export const pause = (debugId: any): Promise<void> => {
+export const pause = (debugId: DebugId): Promise<void> => {
   return ExecuteProvider.executeProvider({
     event: getDebugEvent(debugId),
     method: 'ExtensionHostDebug.pause',
@@ -29,7 +32,7 @@ export const pause = (debugId: any): Promise<void> => {
   })
 }
 
-export const stepOver = (debugId: any): Promise<void> => {
+export const stepOver = (debugId: DebugId): Promise<void> => {
   return ExecuteProvider.executeProvider({
     event: getDebugEvent(debugId),
     method: 'ExtensionHostDebug.stepOver',
@@ -37,7 +40,7 @@ export const stepOver = (debugId: any): Promise<void> => {
   })
 }
 
-export const stepInto = (debugId: any): Promise<void> => {
+export const stepInto = (debugId: DebugId): Promise<void> => {
   return ExecuteProvider.executeProvider({
     event: getDebugEvent(debugId),
     method: 'ExtensionHostDebug.stepInto',
@@ -45,7 +48,7 @@ export const stepInto = (debugId: any): Promise<void> => {
   })
 }
 
-export const stepOut = (debugId: any): Promise<void> => {
+export const stepOut = (debugId: DebugId): Promise<void> => {
   return ExecuteProvider.executeProvider({
     event: getDebugEvent(debugId),
     method: 'ExtensionHostDebug.stepOut',
@@ -53,7 +56,7 @@ export const stepOut = (debugId: any): Promise<void> => {
   })
 }
 
-export const setPauseOnExceptions = (debugId: any, value: any): Promise<void> => {
+export const setPauseOnExceptions = (debugId: DebugId, value: number | boolean): Promise<void> => {
   return ExecuteProvider.executeProvider({
     event: getDebugEvent(debugId),
     method: 'ExtensionHostDebug.setPauseOnExceptions',
@@ -61,7 +64,7 @@ export const setPauseOnExceptions = (debugId: any, value: any): Promise<void> =>
   })
 }
 
-export const start = (debugId: any, webSocketDebuggerUrl?: string): Promise<void> => {
+export const start = (debugId: DebugId, webSocketDebuggerUrl?: string): Promise<void> => {
   return ExecuteProvider.executeProvider({
     event: getDebugEvent(debugId),
     method: 'ExtensionHostDebug.start',
@@ -69,7 +72,7 @@ export const start = (debugId: any, webSocketDebuggerUrl?: string): Promise<void
   })
 }
 
-export const getProperties = (debugId: any, objectId: any): Promise<any> => {
+export const getProperties = (debugId: DebugId, objectId: string): Promise<DebugProperties> => {
   return ExecuteProvider.executeProvider({
     event: getDebugEvent(debugId),
     method: 'ExtensionHostDebug.getProperties',
@@ -77,7 +80,7 @@ export const getProperties = (debugId: any, objectId: any): Promise<any> => {
   })
 }
 
-export const evaluate = (debugId: any, expression: any, callFrameId: any): Promise<any> => {
+export const evaluate = (debugId: DebugId, expression: string, callFrameId: string | number): Promise<ExpressionResult> => {
   return ExecuteProvider.executeProvider({
     event: getDebugEvent(debugId),
     method: 'ExtensionHostDebug.evaluate',
@@ -85,7 +88,7 @@ export const evaluate = (debugId: any, expression: any, callFrameId: any): Promi
   })
 }
 
-export const getScriptSource = (debugId: any, scriptId: string): Promise<string> => {
+export const getScriptSource = (debugId: DebugId, scriptId: string): Promise<string> => {
   return ExecuteProvider.executeProvider({
     event: getDebugEvent(debugId),
     method: 'ExtensionHostDebug.getScriptSource',
@@ -93,7 +96,7 @@ export const getScriptSource = (debugId: any, scriptId: string): Promise<string>
   })
 }
 
-export const getPausedStatus = (debugId: any): Promise<any> => {
+export const getPausedStatus = (debugId: DebugId): Promise<DebugPausedStatus> => {
   return ExecuteProvider.executeProvider({
     event: getDebugEvent(debugId),
     method: 'ExtensionHostDebug.getPausedStatus',
@@ -101,7 +104,7 @@ export const getPausedStatus = (debugId: any): Promise<any> => {
   })
 }
 
-export const getCallStack = (debugId: any): Promise<any> => {
+export const getCallStack = (debugId: DebugId): Promise<readonly DebugCallFrame[]> => {
   return ExecuteProvider.executeProvider({
     event: getDebugEvent(debugId),
     method: 'ExtensionHostDebug.getCallStack',
@@ -109,7 +112,7 @@ export const getCallStack = (debugId: any): Promise<any> => {
   })
 }
 
-export const getScripts = (debugId: any): Promise<readonly ParsedScript[]> => {
+export const getScripts = (debugId: DebugId): Promise<readonly ParsedScript[]> => {
   return ExecuteProvider.executeProvider({
     event: getDebugEvent(debugId),
     method: 'ExtensionHostDebug.getScripts',
@@ -117,7 +120,7 @@ export const getScripts = (debugId: any): Promise<readonly ParsedScript[]> => {
   })
 }
 
-export const addWatchExpression = (debugId: any, expression: string): Promise<void> => {
+export const addWatchExpression = (debugId: DebugId, expression: string): Promise<void> => {
   return ExecuteProvider.executeProvider({
     event: getDebugEvent(debugId),
     method: 'ExtensionHostDebug.addWatchExpression',

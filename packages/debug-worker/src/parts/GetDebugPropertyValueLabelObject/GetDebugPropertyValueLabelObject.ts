@@ -1,13 +1,14 @@
+import type { DebugValue, ValuePreview } from '../DebugProviderTypes/DebugProviderTypes.ts'
 import * as GetDebugPropertyValueLabelArray from '../GetDebugPropertyValueLabelArray/GetDebugPropertyValueLabelArray.ts'
 
-const getInnerPreview = (inner: any): string => {
+const getInnerPreview = (inner: ValuePreview): string => {
   if (inner.type === 'string') {
     return `${inner.name}:'${inner.value}'`
   }
   return `${inner.name}:${inner.value}`
 }
 
-export const getDebugPropertyValueLabelObject = (property: any): string => {
+export const getDebugPropertyValueLabelObject = (property: DebugValue): string => {
   if (property.subtype === 'array') {
     return GetDebugPropertyValueLabelArray.getDebugPropertyValueLabelArray(property)
   }
@@ -18,5 +19,5 @@ export const getDebugPropertyValueLabelObject = (property: any): string => {
     }
     return `{${inner}}`
   }
-  return property.description
+  return property.description as string
 }

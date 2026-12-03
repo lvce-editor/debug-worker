@@ -3,9 +3,9 @@ import * as Debug from '../Debug/Debug.ts'
 import * as DebugState from '../DebugState/DebugState.ts'
 
 /**
- * @deprecated
- */
-export const handlePaused = async (state: RunAndDebugState, params: any): Promise<RunAndDebugState> => {
+@deprecated
+*/
+export const handlePaused = async (state: RunAndDebugState, params: unknown): Promise<RunAndDebugState> => {
   return state
 }
 
@@ -52,7 +52,7 @@ export const stepOut = async (state: RunAndDebugState): Promise<RunAndDebugState
   return state
 }
 
-export const handleDebugInput = (state: RunAndDebugState, value: any): RunAndDebugState => {
+export const handleDebugInput = (state: RunAndDebugState, value: string): RunAndDebugState => {
   return {
     ...state,
     debugInputValue: value,
@@ -62,8 +62,8 @@ export const handleDebugInput = (state: RunAndDebugState, value: any): RunAndDeb
 export const handleEvaluate = async (state: RunAndDebugState): Promise<RunAndDebugState> => {
   const { callFrameId, debugId, debugInputValue } = state
   const result = await Debug.evaluate(debugId, debugInputValue, callFrameId)
-  // @ts-ignore
-  const actualResult = result.result.result.value
+  const response = result as unknown as Readonly<{ result: Readonly<{ result: Readonly<{ value: string }> }> }>
+  const actualResult = response.result.result.value
   return {
     ...state,
     debugInputValue: '',
@@ -87,7 +87,7 @@ export const focusNext = (state: RunAndDebugState): RunAndDebugState => {
   return state
 }
 
-export const resize = (state: RunAndDebugState, dimensions: any): RunAndDebugState => {
+export const resize = (state: RunAndDebugState, dimensions: Partial<RunAndDebugState>): RunAndDebugState => {
   return { ...state, ...dimensions }
 }
 

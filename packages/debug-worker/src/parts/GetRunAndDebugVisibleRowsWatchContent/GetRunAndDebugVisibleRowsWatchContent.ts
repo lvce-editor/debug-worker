@@ -4,11 +4,18 @@ import * as DebugRowType from '../DebugRowType/DebugRowType.ts'
 import * as DebugStrings from '../DebugStrings/DebugStrings.ts'
 import * as InputName from '../InputName/InputName.ts'
 
-const formatValue = (value: any): string => {
+const formatValue = (value: WatchExpression['value']): string => {
   return value === null || value === undefined ? '' : String(value)
 }
 
-const renderWatchExpression = (expression: string, value: any, isEditing: boolean, relativeIndex: number, index: number, setSize: number): DebugRow => {
+const renderWatchExpression = (
+  expression: string,
+  value: WatchExpression['value'],
+  isEditing: boolean,
+  relativeIndex: number,
+  index: number,
+  setSize: number,
+): DebugRow => {
   if (isEditing) {
     return {
       description: '',

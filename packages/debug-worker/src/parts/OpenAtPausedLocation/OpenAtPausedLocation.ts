@@ -16,8 +16,7 @@ export const openAtPausedLocation = async (): Promise<void> => {
   if (callStack.length === 0) {
     return
   }
-  const first = callStack[0]
-  const { functionLocation } = first
+  const { functionLocation } = callStack[0]
   const { columnNumber, lineNumber, scriptId } = functionLocation
   const uri = getDebugUri(key, scriptId)
   const rowIndex = lineNumber
@@ -25,6 +24,5 @@ export const openAtPausedLocation = async (): Promise<void> => {
   const languageId = 'javascript' // TODO
   await OpenUri.openUri(uri, languageId, rowIndex, columnIndex)
 
-  // @ts-ignore
   await EditorWorker.updateDebugInfo(key)
 }

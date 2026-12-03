@@ -25,20 +25,12 @@ test('click valid watch expression index', async () => {
   expect(result.editingValue).toBe('x * y')
 })
 
-test('click out-of-bounds index returns same state', async () => {
+test.each([
+  { name: 'click out-of-bounds index returns same state', value: '5', value2: false },
+  { name: 'click with non-numeric index returns same state', value: 'foo', value2: false },
+  { name: 'click with defaultPrevented true does not enter edit mode', value: '1', value2: true },
+] as const)('$name', async ({ value, value2 }) => {
   const state = makeState()
-  const result = await handleClickWatchExpression(state, '5', false)
-  expect(result).toBe(state)
-})
-
-test('click with non-numeric index returns same state', async () => {
-  const state = makeState()
-  const result = await handleClickWatchExpression(state, 'foo', false)
-  expect(result).toBe(state)
-})
-
-test('click with defaultPrevented true does not enter edit mode', async () => {
-  const state = makeState()
-  const result = await handleClickWatchExpression(state, '1', true)
+  const result = await handleClickWatchExpression(state, value, value2)
   expect(result).toBe(state)
 })
