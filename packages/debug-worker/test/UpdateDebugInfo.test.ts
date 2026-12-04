@@ -15,5 +15,5 @@ test.skip('updateDebugInfo', async () => {
     },
   })
   RpcRegistry.set(RpcId.EditorWorker, mockRpc)
-  await updateDebugInfo('test-key')
+  await updateDebugInfo(1)
 })

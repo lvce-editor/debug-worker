@@ -5,13 +5,13 @@ import { sendMessagePortToEditorWorker } from '../src/parts/SendMessagePortToEdi
 
 test('sendMessagePortToEditorWorker sends port to editor worker', async () => {
   const mockRpc = MockRpc.create({
-    invoke: (method: string): any => {
+    invoke: (method: string): unknown => {
       if (method === 'SendMessagePortToExtensionHostWorker.sendMessagePortToEditorWorker') {
         return
       }
       throw new Error(`unexpected method ${method}`)
     },
-    invokeAndTransfer: (method: string, port: unknown, command: string, rpcId: unknown): any => {
+    invokeAndTransfer: (method: string, port: unknown, command: string, rpcId: unknown): unknown => {
       if (method === 'SendMessagePortToExtensionHostWorker.sendMessagePortToEditorWorker') {
         return
       }

@@ -1,7 +1,8 @@
+import type { DebugScope } from '../DebugProviderTypes/DebugProviderTypes.ts'
 import * as DebugScopeType from '../DebugScopeType/DebugScopeType.ts'
 import * as DebugStrings from '../DebugStrings/DebugStrings.ts'
 
-export const getScopeLabel = (element: any): string => {
+export const getScopeLabel = (element: Pick<DebugScope, 'name' | 'type'>): string => {
   switch (element.type) {
     case DebugScopeType.Block:
       return DebugStrings.block()

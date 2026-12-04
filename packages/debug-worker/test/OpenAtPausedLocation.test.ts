@@ -37,10 +37,10 @@ test('openAtPausedLocation - with call stack', async () => {
   }
   RunAndDebugStates.set(mockKey, mockState, mockState)
 
-  let calledWith: any = undefined
+  let calledWith: unknown = undefined
   const mockRpc = MockRpc.create({
     commandMap: {},
-    invoke: (method: string, ...args: any[]) => {
+    invoke: (method: string, ...args: unknown[]) => {
       if (method === 'Main.openUri') {
         calledWith = [method, ...args]
         return undefined

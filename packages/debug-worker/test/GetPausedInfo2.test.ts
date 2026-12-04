@@ -26,7 +26,7 @@ test.skip('getPausedInfo2', async () => {
     data: {},
     reason: 'test-reason',
   }
-  const mockScripts: any[] = []
+  const mockScripts: unknown[] = []
   const mockScriptMap: ParsedScriptMap = {}
   const mockProperties = {
     scope1: {
@@ -44,7 +44,7 @@ test.skip('getPausedInfo2', async () => {
   // Register mock RPC for ExtensionHostDebug and Debug
   const mockRpc = MockRpc.create({
     commandMap: {},
-    invoke: (method: string, ...params: any[]) => {
+    invoke: (method: string, ...params: unknown[]) => {
       if (method === 'ExtensionHostDebug.getCallStack') {
         return mockCallFrames
       }
@@ -77,7 +77,7 @@ test.skip('getPausedInfo2', async () => {
   // Register mock RPC for RendererWorker
   const mockRendererWorkerRpc = MockRpc.create({
     commandMap: {},
-    invoke: (method: string, ...params: any[]) => {
+    invoke: (method: string, ...params: unknown[]) => {
       if (method === 'ExtensionHostManagement.activateByEvent') {
         return
       }

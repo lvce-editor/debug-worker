@@ -27,9 +27,9 @@ test('refreshWatchExpression - when not paused, returns same state', async () =>
 test('refreshWatchExpression - when paused, evaluates all expressions', async () => {
   const mockRpc = MockRpc.create({
     commandMap: {},
-    invoke: (method: string, ...args: any[]): any => {
+    invoke: (method: string, ...args: unknown[]): unknown => {
       if (method === 'Debug.evaluate' || method === 'ExtensionHostDebug.evaluate') {
-        return { description: 'result:' + args[1] }
+        return { description: `result:${args[1] as string}` }
       }
       if (method === 'ExtensionHostManagement.activateByEvent') {
         return undefined

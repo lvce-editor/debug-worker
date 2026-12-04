@@ -29,9 +29,8 @@ test('setPauseOnExceptions - success', async () => {
   RpcRegistry.set(RpcId.ExtensionHostWorker, createExtensionHostProviderMock(mockRpc.invoke))
 
   const state: RunAndDebugState = createDefaultState()
-  const value = true
+  const value = 1
 
-  // @ts-ignore
   const result = await setPauseOnExceptions(state, value)
 
   expect(result).toEqual({
@@ -54,8 +53,7 @@ test('setPauseOnExceptions - error', async () => {
   RpcRegistry.set(RpcId.ExtensionHostWorker, createExtensionHostProviderMock(mockRpc.invoke))
 
   const state: RunAndDebugState = createDefaultState()
-  const value = true
+  const value = 1
 
-  // @ts-ignore
   await expect(setPauseOnExceptions(state, value)).rejects.toThrow('test error')
 })

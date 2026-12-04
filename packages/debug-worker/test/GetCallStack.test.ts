@@ -7,26 +7,16 @@ test('getCallStack - returns empty array for empty input', () => {
 })
 
 test('getCallStack - transforms call frames correctly', () => {
+  const firstLocation = { columnNumber: 1, lineNumber: 1, scriptId: 'test.js' }
+  const secondLocation = { columnNumber: 2, lineNumber: 2, scriptId: 'test.js' }
   const callFrames = [
-    {
-      functionLocation: 'test.js:1:1',
-      functionName: 'testFunction',
-    },
-    {
-      functionLocation: 'test.js:2:2',
-      functionName: '',
-    },
+    { functionLocation: firstLocation, functionName: 'testFunction', location: firstLocation },
+    { functionLocation: secondLocation, functionName: '', location: secondLocation },
   ]
 
   const result = getCallStack(callFrames)
   expect(result).toEqual([
-    {
-      functionLocation: 'test.js:1:1',
-      functionName: 'testFunction',
-    },
-    {
-      functionLocation: 'test.js:2:2',
-      functionName: '(anonymous)',
-    },
+    { functionLocation: firstLocation, functionName: 'testFunction', location: firstLocation },
+    { functionLocation: secondLocation, functionName: '(anonymous)', location: secondLocation },
   ])
 })

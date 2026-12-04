@@ -1,6 +1,7 @@
+import type { DebugProperty } from '../DebugProviderTypes/DebugProviderTypes.ts'
 import * as DebugValueType from '../DebugValueType/DebugValueType.ts'
 
-export const getDebugValueType = (child: any): any => {
+export const getDebugValueType = (child: (Pick<DebugProperty, 'value'> & { readonly get?: unknown }) | null | undefined): string => {
   if (!child) {
     return DebugValueType.None
   }

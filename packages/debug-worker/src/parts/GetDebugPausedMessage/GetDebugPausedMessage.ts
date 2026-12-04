@@ -1,7 +1,7 @@
 import * as DebugPauseReason from '../DebugPausedReason/DebugPausedReason.ts'
 import * as DebugStrings from '../DebugStrings/DebugStrings.ts'
 
-export const getDebugPausedMessage = (reason: any): string => {
+export const getDebugPausedMessage = (reason: string): string => {
   switch (reason) {
     case DebugPauseReason.Exception:
       return DebugStrings.debuggerPausedOnException()

@@ -17,8 +17,7 @@ export const getHighlight = (uid: number): Highlight => {
   if (callStack.length === 0) {
     return emptyHighlight
   }
-  const top = callStack[0]
-  const { location } = top
+  const { location } = callStack[0]
   const { columnNumber, lineNumber, scriptId } = location
   const script = parsedScripts[scriptId]
   if (!script) {

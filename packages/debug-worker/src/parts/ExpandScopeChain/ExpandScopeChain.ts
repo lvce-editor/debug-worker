@@ -1,3 +1,4 @@
+import type { DebugId } from '../DebugProviderTypes/DebugProviderTypes.ts'
 import type { RunAndDebugState } from '../RunAndDebugState/RunAndDebugState.ts'
 import type { ScopeChainItem } from '../ScopeChainItem/ScopeChainItem.ts'
 import * as GetChildScopeChain from '../GetChildScopeChain/GetChildScopeChain.ts'
@@ -10,7 +11,7 @@ export const expandScopeChain = async (
   scopeChain: readonly ScopeChainItem[],
   element: ScopeChainItem,
   scopeChainIndex: number,
-  debugId: any,
+  debugId: DebugId,
   index: number,
 ): Promise<RunAndDebugState> => {
   const { cache, maxDescriptionLength } = state

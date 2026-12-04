@@ -12,10 +12,7 @@ test('handleClickPauseOnExceptions toggles from None to All', async () => {
   const mockRendererWorker = MockRpc.create({
     commandMap: {},
     invoke: (method: string) => {
-      if (method === 'Debugger.setPauseOnExceptions') {
-        return
-      }
-      if (method === 'ExtensionHostManagement.activateByEvent') {
+      if (method === 'Debugger.setPauseOnExceptions' || method === 'ExtensionHostManagement.activateByEvent') {
         return
       }
       throw new Error(`unexpected method ${method}`)
@@ -40,10 +37,7 @@ test('handleClickPauseOnExceptions toggles from Uncaught to All', async () => {
   const mockRendererWorker = MockRpc.create({
     commandMap: {},
     invoke: (method: string) => {
-      if (method === 'Debugger.setPauseOnExceptions') {
-        return
-      }
-      if (method === 'ExtensionHostManagement.activateByEvent') {
+      if (method === 'Debugger.setPauseOnExceptions' || method === 'ExtensionHostManagement.activateByEvent') {
         return
       }
       throw new Error(`unexpected method ${method}`)
@@ -71,10 +65,7 @@ test('handleClickPauseOnExceptions toggles from All to None', async () => {
   const mockRendererWorker = MockRpc.create({
     commandMap: {},
     invoke: (method: string) => {
-      if (method === 'Debugger.setPauseOnExceptions') {
-        return
-      }
-      if (method === 'ExtensionHostManagement.activateByEvent') {
+      if (method === 'Debugger.setPauseOnExceptions' || method === 'ExtensionHostManagement.activateByEvent') {
         return
       }
       throw new Error(`unexpected method ${method}`)

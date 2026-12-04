@@ -10,9 +10,9 @@ const callFrameId = 2
 test('evaluateWatchExpressions - all succeed', async () => {
   const mockRpc = MockRpc.create({
     commandMap: {},
-    invoke: (method: string, ...args: any[]): any => {
+    invoke: (method: string, ...args: unknown[]): unknown => {
       if (method === 'Debug.evaluate' || method === 'ExtensionHostDebug.evaluate') {
-        return { description: 'result:' + args[1] }
+        return { description: `result:${args[1] as string}` }
       }
       if (method === 'ExtensionHostManagement.activateByEvent') {
         return undefined
@@ -37,12 +37,12 @@ test('evaluateWatchExpressions - one fails', async () => {
   const spy = jest.spyOn(console, 'error').mockImplementation(() => {})
   const mockRpc = MockRpc.create({
     commandMap: {},
-    invoke: (method: string, ...args: any[]): any => {
+    invoke: (method: string, ...args: unknown[]): unknown => {
       if (method === 'Debug.evaluate' || method === 'ExtensionHostDebug.evaluate') {
         if (args[1] === 'fail') {
           throw new Error('fail')
         }
-        return { description: 'result:' + args[1] }
+        return { description: `result:${args[1] as string}` }
       }
       if (method === 'ExtensionHostManagement.activateByEvent') {
         return undefined

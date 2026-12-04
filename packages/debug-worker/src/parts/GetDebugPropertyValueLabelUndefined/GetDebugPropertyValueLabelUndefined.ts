@@ -1,3 +1,3 @@
-export const getDebugPropertyValueLabelString = (property: any): string => {
+export const getDebugPropertyValueLabelString = (): string => {
   return 'undefined'
 }
