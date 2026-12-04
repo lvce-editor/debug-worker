@@ -1,12 +1,11 @@
 import { expect, test } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import { evaluateWatchExpression } from '../src/parts/EvaluateWatchExpression/EvaluateWatchExpression.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 import { setExtensionHostProviderMock } from './MockExtensionHost.ts'
 
 test('evaluateWatchExpression', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'Debug.evaluate' || method === 'ExtensionHostDebug.evaluate') {
         return {

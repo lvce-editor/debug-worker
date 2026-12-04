@@ -1,15 +1,14 @@
 import { expect, jest, test } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as DebugRowType from '../src/parts/DebugRowType/DebugRowType.ts'
 import * as DebugState from '../src/parts/DebugState/DebugState.ts'
 import * as DebugStrings from '../src/parts/DebugStrings/DebugStrings.ts'
 import * as ExtensionHost from '../src/parts/ExtensionHost/ExtensionHost.ts'
 import { loadContentLater } from '../src/parts/LoadContentLater/LoadContentLater.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 
 test('loadContentLater shows missing debug provider message', async () => {
-  const extensionHostRpc = MockRpc.create({
-    commandMap: {},
+  const extensionHostRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'Extensions.executeProvidersByEvent') {
         return []
@@ -43,8 +42,7 @@ test('loadContentLater shows missing debug provider message', async () => {
 
 test('loadContentLater rethrows other start errors', async () => {
   const error = new Error('startup failed')
-  const extensionHostRpc = MockRpc.create({
-    commandMap: {},
+  const extensionHostRpc = createTestRpc({
     invoke: jest.fn<(method: string) => never>(() => {
       throw error
     }),

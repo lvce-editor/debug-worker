@@ -1,14 +1,13 @@
 import { expect, test } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import * as ExtensionHost from '../src/parts/ExtensionHost/ExtensionHost.ts'
 import * as ExtensionHostDebug from '../src/parts/ExtensionHostDebug/ExtensionHostDebug.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 
 const mockDebugId = 'test-debug-id'
 const mockEvent = `onDebug:${mockDebugId}`
 
 const setMockExtensionHost = (expectedMethod: string, expectedParams: readonly unknown[], result: unknown): void => {
-  const mockExtensionHost = MockRpc.create({
-    commandMap: {},
+  const mockExtensionHost = createTestRpc({
     invoke: (method: string, ...params: readonly unknown[]) => {
       expect([method, ...params]).toEqual(['Extensions.executeProvidersByEvent', mockEvent, expectedMethod, ...expectedParams])
       return [result]
@@ -72,8 +71,7 @@ test('start forwards an explicit debugger endpoint', async () => {
 })
 
 test('reports a missing provider when no extension handles the event', async () => {
-  const mockExtensionHost = MockRpc.create({
-    commandMap: {},
+  const mockExtensionHost = createTestRpc({
     invoke: () => [],
   })
   ExtensionHost.set(mockExtensionHost)

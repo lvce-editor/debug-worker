@@ -1,11 +1,11 @@
 import { test, expect } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { RunAndDebugState } from '../src/parts/RunAndDebugState/RunAndDebugState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as EditorWorker from '../src/parts/EditorWorker/EditorWorker.ts'
 import { getKey, openAtPausedLocation } from '../src/parts/OpenAtPausedLocation/OpenAtPausedLocation.ts'
 import * as RunAndDebugStates from '../src/parts/RunAndDebugStates/RunAndDebugStates.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 
 test('getKey', () => {
   const mockKey = 1
@@ -38,8 +38,7 @@ test('openAtPausedLocation - with call stack', async () => {
   RunAndDebugStates.set(mockKey, mockState, mockState)
 
   let calledWith: unknown = undefined
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string, ...args: unknown[]) => {
       if (method === 'Main.openUri') {
         calledWith = [method, ...args]
@@ -58,12 +57,12 @@ test('openAtPausedLocation - with call stack', async () => {
 
   expect(calledWith).toEqual([
     'Main.openUri',
-    expect.any(String),
-    true,
     {
       columnIndex: 5,
+      focus: true,
       languageId: 'javascript',
       rowIndex: 10,
+      uri: 'debug:///1/test-script',
     },
   ])
 })
@@ -77,8 +76,7 @@ test('openAtPausedLocation - empty call stack', async () => {
   RunAndDebugStates.set(mockKey, mockState, mockState)
 
   let called = false
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'Main.openUri') {
         called = true

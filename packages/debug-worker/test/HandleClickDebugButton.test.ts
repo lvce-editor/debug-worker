@@ -1,15 +1,14 @@
 import { test, expect, beforeEach } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { RunAndDebugState } from '../src/parts/RunAndDebugState/RunAndDebugState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleClickDebugButton } from '../src/parts/HandleClickDebugButton/HandleClickDebugButton.ts'
 import * as InputName from '../src/parts/InputName/InputName.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 import { setExtensionHostProviderMock } from './MockExtensionHost.ts'
 
 const called: string[] = []
-const mockRpc = MockRpc.create({
-  commandMap: {},
+const mockRpc = createTestRpc({
   invoke: (method: string) => {
     called.push(method)
     return undefined

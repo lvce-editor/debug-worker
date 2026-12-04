@@ -1,12 +1,11 @@
 import { expect, jest, test } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import { createExtensionHostRpc } from '../src/parts/CreateExtensionHostRpc/CreateExtensionHostRpc.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 
 test('createExtensionHostRpc - success', async () => {
   const mockInvokeRendererWorker = jest.fn()
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke() {},
     invokeAndTransfer: mockInvokeRendererWorker,
   })
@@ -14,9 +13,9 @@ test('createExtensionHostRpc - success', async () => {
   const rpc = await createExtensionHostRpc()
   expect(mockInvokeRendererWorker).toHaveBeenCalledTimes(1)
   expect(mockInvokeRendererWorker).toHaveBeenCalledWith(
-    'SendMessagePortToExtensionHostWorker.sendMessagePortToExtensionHostWorker',
+    'SendMessagePortToExtensionHostWorker.sendMessagePortToExtensionManagementWorker',
     expect.anything(),
-    'HandleMessagePort.handleMessagePort2',
+    'Extensions.handleMessagePort',
     55,
   )
   expect(rpc).toBeDefined()
@@ -25,8 +24,7 @@ test('createExtensionHostRpc - success', async () => {
 
 test('createExtensionHostRpc - error in invokeAndTransfer', async () => {
   const mockInvokeRendererWorker = jest.fn().mockRejectedValue(new Error('test error') as never)
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke() {},
     invokeAndTransfer: mockInvokeRendererWorker,
   })

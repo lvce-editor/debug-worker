@@ -1,5 +1,5 @@
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 
-export const show = async (x: number, y: number, id: number, ...args: readonly unknown[]): Promise<void> => {
-  await RendererWorker.showContextMenu(x, y, id, ...args)
+export const show = async (uid: number, x: number, y: number, id: number): Promise<void> => {
+  await RendererWorker.showContextMenu2(uid, id, x, y, undefined)
 }

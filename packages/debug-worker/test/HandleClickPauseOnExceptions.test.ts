@@ -1,16 +1,15 @@
 import { test, expect } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { RunAndDebugState } from '../src/parts/RunAndDebugState/RunAndDebugState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as ExceptionBreakPoints from '../src/parts/ExceptionBreakPoints/ExceptionBreakPoints.ts'
 import * as ExtensionHost from '../src/parts/ExtensionHost/ExtensionHost.ts'
 import { handleClickPauseOnExceptions } from '../src/parts/HandleClickPauseOnExceptions/HandleClickPauseOnExceptions.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 import { createExtensionHostProviderMock } from './MockExtensionHost.ts'
 
 test('handleClickPauseOnExceptions toggles from None to All', async () => {
-  const mockRendererWorker = MockRpc.create({
-    commandMap: {},
+  const mockRendererWorker = createTestRpc({
     invoke: (method: string) => {
       if (method === 'Debugger.setPauseOnExceptions' || method === 'ExtensionHostManagement.activateByEvent') {
         return
@@ -20,8 +19,7 @@ test('handleClickPauseOnExceptions toggles from None to All', async () => {
   })
   RendererWorker.set(mockRendererWorker)
 
-  const mockExtensionHost = MockRpc.create({
-    commandMap: {},
+  const mockExtensionHost = createTestRpc({
     invoke: (method: string) => {
       return
     },
@@ -34,8 +32,7 @@ test('handleClickPauseOnExceptions toggles from None to All', async () => {
 })
 
 test('handleClickPauseOnExceptions toggles from Uncaught to All', async () => {
-  const mockRendererWorker = MockRpc.create({
-    commandMap: {},
+  const mockRendererWorker = createTestRpc({
     invoke: (method: string) => {
       if (method === 'Debugger.setPauseOnExceptions' || method === 'ExtensionHostManagement.activateByEvent') {
         return
@@ -45,8 +42,7 @@ test('handleClickPauseOnExceptions toggles from Uncaught to All', async () => {
   })
   RendererWorker.set(mockRendererWorker)
 
-  const mockExtensionHost = MockRpc.create({
-    commandMap: {},
+  const mockExtensionHost = createTestRpc({
     invoke: (method: string) => {
       return
     },
@@ -62,8 +58,7 @@ test('handleClickPauseOnExceptions toggles from Uncaught to All', async () => {
 })
 
 test('handleClickPauseOnExceptions toggles from All to None', async () => {
-  const mockRendererWorker = MockRpc.create({
-    commandMap: {},
+  const mockRendererWorker = createTestRpc({
     invoke: (method: string) => {
       if (method === 'Debugger.setPauseOnExceptions' || method === 'ExtensionHostManagement.activateByEvent') {
         return
@@ -73,8 +68,7 @@ test('handleClickPauseOnExceptions toggles from All to None', async () => {
   })
   RendererWorker.set(mockRendererWorker)
 
-  const mockExtensionHost = MockRpc.create({
-    commandMap: {},
+  const mockExtensionHost = createTestRpc({
     invoke: (method: string) => {
       return
     },

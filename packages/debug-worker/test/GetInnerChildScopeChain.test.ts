@@ -1,12 +1,11 @@
 import { expect, test } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import * as ExtensionHost from '../src/parts/ExtensionHost/ExtensionHost.ts'
 import { getInnerChildScopeChain } from '../src/parts/GetInnerChildScopeChain/GetInnerChildScopeChain.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 import { createExtensionHostProviderMock } from './MockExtensionHost.ts'
 
-const mockRpc = MockRpc.create({
-  commandMap: {},
+const mockRpc = createTestRpc({
   invoke: (method: string) => {
     if (method === 'ExtensionHostManagement.activateByEvent') {
       return []
@@ -16,7 +15,7 @@ const mockRpc = MockRpc.create({
 })
 RendererWorker.set(mockRpc)
 
-const mockExtensionHost = MockRpc.create({
+const mockExtensionHost = createTestRpc({
   invoke(method: string) {
     if (method === 'ExtensionHostDebug.getProperties') {
       return {

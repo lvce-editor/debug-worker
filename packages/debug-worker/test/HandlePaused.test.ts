@@ -1,15 +1,14 @@
 import { expect, test } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { RunAndDebugState } from '../src/parts/RunAndDebugState/RunAndDebugState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as DebugState from '../src/parts/DebugState/DebugState.ts'
 import { handlePaused, togglePause } from '../src/parts/HandlePaused/HandlePaused.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 import { setExtensionHostProviderMock } from './MockExtensionHost.ts'
 
 const setupMocks = async (invokeImpl: (method: string) => unknown): Promise<void> => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: invokeImpl,
   })
   RendererWorker.set(mockRpc)
