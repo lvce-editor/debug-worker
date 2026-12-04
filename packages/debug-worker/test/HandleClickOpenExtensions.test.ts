@@ -1,13 +1,12 @@
 import { expect, jest, test } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleClickOpenExtensions } from '../src/parts/HandleClickOpenExtensions/HandleClickOpenExtensions.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 
 test('handleClickOpenExtensions opens extensions side bar', async () => {
   const invoke = jest.fn<(method: string, ...args: unknown[]) => Promise<void>>().mockResolvedValue(undefined)
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke,
   })
   RendererWorker.set(mockRpc)

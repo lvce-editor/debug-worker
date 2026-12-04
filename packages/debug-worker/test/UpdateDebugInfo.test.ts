@@ -1,12 +1,11 @@
 import { test } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import * as RpcRegistry from '@lvce-editor/rpc-registry'
 import { RpcId } from '@lvce-editor/rpc-registry'
 import { updateDebugInfo } from '../src/parts/UpdateDebugInfo/UpdateDebugInfo.js'
+import { createTestRpc } from './CreateTestRpc.ts'
 
 test.skip('updateDebugInfo', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'Editor.updateDebugInfo') {
         return

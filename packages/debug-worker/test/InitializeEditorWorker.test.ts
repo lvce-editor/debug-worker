@@ -1,13 +1,12 @@
 import { expect, jest, test } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import * as EditorWorker from '../src/parts/EditorWorker/EditorWorker.ts'
 import { initializeEditorWorker } from '../src/parts/InitializeEditorWorker/InitializeEditorWorker.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 
 test('initializEditorWorker - success', async () => {
   const mockInvokeRendererWorker = jest.fn()
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: () => {},
     invokeAndTransfer: mockInvokeRendererWorker,
   })

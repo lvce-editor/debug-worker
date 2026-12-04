@@ -1,11 +1,10 @@
-import { MockRpc } from '@lvce-editor/rpc'
 import * as ExtensionHost from '../src/parts/ExtensionHost/ExtensionHost.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 
 type Invoke = (method: string, ...params: readonly unknown[]) => unknown
 
-export const createExtensionHostProviderMock = (invokeProvider: Invoke): ReturnType<typeof MockRpc.create> => {
-  return MockRpc.create({
-    commandMap: {},
+export const createExtensionHostProviderMock = (invokeProvider: Invoke): ReturnType<typeof createTestRpc> => {
+  return createTestRpc({
     invoke: async (method: string, ...params: readonly unknown[]) => {
       if (method !== 'Extensions.executeProvidersByEvent') {
         throw new Error(`unexpected method ${method}`)

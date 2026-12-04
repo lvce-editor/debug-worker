@@ -1,10 +1,10 @@
 import { expect, test } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import { ExtensionHost, RendererWorker } from '@lvce-editor/rpc-registry'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as ReadFile from '../src/parts/ReadFile/ReadFile.js'
 import { readFile } from '../src/parts/ReadFile/ReadFile.ts'
 import * as RunAndDebugStates from '../src/parts/RunAndDebugStates/RunAndDebugStates.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 import { createExtensionHostProviderMock } from './MockExtensionHost.ts'
 
 test('should correctly parse URI and return empty string for invalid input', async () => {
@@ -22,8 +22,7 @@ test('readFile', async () => {
   const mockContent = 'test content'
   const mockDebugId = 'debug-123'
 
-  const mockExtensionHostRpc = MockRpc.create({
-    commandMap: {},
+  const mockExtensionHostRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'ExtensionHostDebug.getScriptSource') {
         return mockContent
@@ -33,8 +32,7 @@ test('readFile', async () => {
   })
   ExtensionHost.set(createExtensionHostProviderMock(mockExtensionHostRpc.invoke))
 
-  const mockRendererWorkerRpc = MockRpc.create({
-    commandMap: {},
+  const mockRendererWorkerRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'ExtensionHostManagement.activateByEvent') {
         return
@@ -59,8 +57,7 @@ test('readFile', async () => {
 test('readFile - no instance found', async () => {
   const mockUri = '/1/script1'
 
-  const mockExtensionHostRpc = MockRpc.create({
-    commandMap: {},
+  const mockExtensionHostRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'ExtensionHostDebug.getScriptSource') {
         return ''
@@ -70,8 +67,7 @@ test('readFile - no instance found', async () => {
   })
   ExtensionHost.set(createExtensionHostProviderMock(mockExtensionHostRpc.invoke))
 
-  const mockRendererWorkerRpc = MockRpc.create({
-    commandMap: {},
+  const mockRendererWorkerRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'ExtensionHostManagement.activateByEvent') {
         return

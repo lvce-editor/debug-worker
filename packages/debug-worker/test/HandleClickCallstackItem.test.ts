@@ -1,13 +1,12 @@
 import { test, expect } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { RunAndDebugState } from '../src/parts/RunAndDebugState/RunAndDebugState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { handleClickCallstackItem } from '../src/parts/HandleClickCallstackItem/HandleClickCallstackItem.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 
 test('handleClickCallstackItem', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'Main.openUri') {
         return

@@ -13,6 +13,6 @@ export const handleWatchExpressionContextMenu = async (state: RunAndDebugState, 
   }
   const { oldState } = RunAndDebugStates.get(uid)
   RunAndDebugStates.set(uid, oldState, newState)
-  await ContextMenu.show(x, y, MenuEntryId.DebugWatchExpression)
+  await ContextMenu.show(uid, x, y, MenuEntryId.DebugWatchExpression)
   return state
 }

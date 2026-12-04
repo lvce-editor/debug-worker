@@ -1,15 +1,14 @@
 import { test, expect, jest } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import { evaluateWatchExpressions } from '../src/parts/EvaluateWatchExpressions/EvaluateWatchExpressions.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 import { setExtensionHostProviderMock } from './MockExtensionHost.ts'
 
 const debugId = 1
 const callFrameId = 2
 
 test('evaluateWatchExpressions - all succeed', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string, ...args: unknown[]): unknown => {
       if (method === 'Debug.evaluate' || method === 'ExtensionHostDebug.evaluate') {
         return { description: `result:${args[1] as string}` }
@@ -35,8 +34,7 @@ test('evaluateWatchExpressions - all succeed', async () => {
 
 test('evaluateWatchExpressions - one fails', async () => {
   const spy = jest.spyOn(console, 'error').mockImplementation(() => {})
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string, ...args: unknown[]): unknown => {
       if (method === 'Debug.evaluate' || method === 'ExtensionHostDebug.evaluate') {
         if (args[1] === 'fail') {

@@ -1,10 +1,10 @@
 import { expect, test } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { RunAndDebugState } from '../src/parts/RunAndDebugState/RunAndDebugState.ts'
 import type { ScopeChainItem } from '../src/parts/ScopeChainItem/ScopeChainItem.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { expandScopeChain } from '../src/parts/ExpandScopeChain/ExpandScopeChain.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 import { setExtensionHostProviderMock } from './MockExtensionHost.ts'
 
 test('expandScopeChain', async () => {
@@ -45,8 +45,7 @@ test('expandScopeChain', async () => {
   const index = 1
   const debugId = 'debug1'
 
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string) => {
       if (method === 'ExtensionHostDebug.getProperties') {
         return {

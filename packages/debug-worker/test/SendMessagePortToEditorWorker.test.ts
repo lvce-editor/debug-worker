@@ -1,10 +1,10 @@
 import { test } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import { sendMessagePortToEditorWorker } from '../src/parts/SendMessagePortToEditorWorker/SendMessagePortToEditorWorker.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 
 test('sendMessagePortToEditorWorker sends port to editor worker', async () => {
-  const mockRpc = MockRpc.create({
+  const mockRpc = createTestRpc({
     invoke: (method: string): unknown => {
       if (method === 'SendMessagePortToExtensionHostWorker.sendMessagePortToEditorWorker') {
         return

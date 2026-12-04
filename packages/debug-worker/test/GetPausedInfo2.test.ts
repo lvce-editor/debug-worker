@@ -1,9 +1,9 @@
 import { expect, test } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import { RpcId } from '@lvce-editor/rpc-registry'
 import type { ParsedScriptMap } from '../src/parts/ParsedScriptMap/ParsedScriptMap.ts'
 import { getPausedInfo2 } from '../src/parts/GetPausedInfo2/GetPausedInfo2.ts'
 import * as RpcRegistry from '../src/parts/RpcRegistry/RpcRegistry.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 import { createExtensionHostProviderMock } from './MockExtensionHost.ts'
 
 test.skip('getPausedInfo2', async () => {
@@ -42,8 +42,7 @@ test.skip('getPausedInfo2', async () => {
   }
   const maxDescriptionLength = 100
   // Register mock RPC for ExtensionHostDebug and Debug
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string, ...params: unknown[]) => {
       if (method === 'ExtensionHostDebug.getCallStack') {
         return mockCallFrames
@@ -75,8 +74,7 @@ test.skip('getPausedInfo2', async () => {
   RpcRegistry.set(RpcId.ExtensionHostWorker, createExtensionHostProviderMock(mockRpc.invoke))
 
   // Register mock RPC for RendererWorker
-  const mockRendererWorkerRpc = MockRpc.create({
-    commandMap: {},
+  const mockRendererWorkerRpc = createTestRpc({
     invoke: (method: string, ...params: unknown[]) => {
       if (method === 'ExtensionHostManagement.activateByEvent') {
         return
@@ -99,8 +97,7 @@ test.skip('getPausedInfo2', async () => {
     })
   } finally {
     // Clean up RPC registrations
-    const emptyMockRpc = MockRpc.create({
-      commandMap: {},
+    const emptyMockRpc = createTestRpc({
       invoke: () => {
         throw new Error('Unexpected method call')
       },

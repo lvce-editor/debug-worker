@@ -1,16 +1,15 @@
 import { expect, test } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { RunAndDebugState } from '../src/parts/RunAndDebugState/RunAndDebugState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as ExceptionBreakPoints from '../src/parts/ExceptionBreakPoints/ExceptionBreakPoints.ts'
 import * as ExtensionHost from '../src/parts/ExtensionHost/ExtensionHost.ts'
 import { handleClickPauseOnUncaughtExceptions } from '../src/parts/HandleClickPauseOnUncaughtExceptions/HandleClickPauseOnUncaughtExceptions.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 import { createExtensionHostProviderMock } from './MockExtensionHost.ts'
 
 const setupRendererAndExtensionHost = async (): Promise<void> => {
-  const mockRendererWorker = MockRpc.create({
-    commandMap: {},
+  const mockRendererWorker = createTestRpc({
     invoke: (method: string) => {
       if (method === 'ExtensionHostManagement.activateByEvent') {
         return undefined
@@ -20,8 +19,7 @@ const setupRendererAndExtensionHost = async (): Promise<void> => {
   })
   RendererWorker.set(mockRendererWorker)
 
-  const mockExtensionHost = MockRpc.create({
-    commandMap: {},
+  const mockExtensionHost = createTestRpc({
     invoke: (method: string) => {
       if (method === 'ExtensionHostDebug.setPauseOnExceptions') {
         return

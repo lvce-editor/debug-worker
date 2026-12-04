@@ -1,10 +1,10 @@
 import { test, expect } from '@jest/globals'
-import { MockRpc } from '@lvce-editor/rpc'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { RunAndDebugState } from '../src/parts/RunAndDebugState/RunAndDebugState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as DebugState from '../src/parts/DebugState/DebugState.ts'
 import { refreshWatchExpression } from '../src/parts/RefreshWatchExpression/RefreshWatchExpression.ts'
+import { createTestRpc } from './CreateTestRpc.ts'
 import { setExtensionHostProviderMock } from './MockExtensionHost.ts'
 
 test('refreshWatchExpression - when not paused, returns same state', async () => {
@@ -25,8 +25,7 @@ test('refreshWatchExpression - when not paused, returns same state', async () =>
 })
 
 test('refreshWatchExpression - when paused, evaluates all expressions', async () => {
-  const mockRpc = MockRpc.create({
-    commandMap: {},
+  const mockRpc = createTestRpc({
     invoke: (method: string, ...args: unknown[]): unknown => {
       if (method === 'Debug.evaluate' || method === 'ExtensionHostDebug.evaluate') {
         return { description: `result:${args[1] as string}` }
