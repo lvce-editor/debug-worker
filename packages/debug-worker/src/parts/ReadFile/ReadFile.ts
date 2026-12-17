@@ -19,6 +19,7 @@ const parseUri = (uri: string): ParsedUri => {
 export const readFile = async (uri: string): Promise<string> => {
   const { key, scriptId } = parseUri(uri)
   const instance = RunAndDebugStates.get(key)
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- ViewletRegistry.get returns undefined for an unknown uid at runtime, but its type omits undefined
   if (!instance) {
     return ''
   }

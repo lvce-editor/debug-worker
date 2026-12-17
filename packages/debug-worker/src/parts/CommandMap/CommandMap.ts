@@ -103,7 +103,9 @@ export const commandMap = {
   'RunAndDebug.handleClickDebugButton': WrapCommand.wrapCommand(HandleClickDebugButton.handleClickDebugButton),
   'RunAndDebug.handleClickOpenExtensions': WrapCommand.wrapCommand(handleClickOpenExtensions),
   'RunAndDebug.handleClickPauseOnExceptions': WrapCommand.wrapCommand(HandleClickPauseOnExceptions.handleClickPauseOnExceptions),
-  'RunAndDebug.handleClickPauseOnUncaughtExceptions': WrapCommand.wrapCommand(HandleClickPauseOnUncaughtExceptions.handleClickPauseOnUncaughtExceptions),
+  'RunAndDebug.handleClickPauseOnUncaughtExceptions': WrapCommand.wrapCommand(
+    HandleClickPauseOnUncaughtExceptions.handleClickPauseOnUncaughtExceptions,
+  ),
   'RunAndDebug.handleClickScopeValue': WrapCommand.wrapCommand(HandlePaused.handleClickScopeValue),
   'RunAndDebug.handleClickSectionAction': WrapCommand.wrapCommand(HandleClickSectionAction.handleClickSectionAction),
   'RunAndDebug.handleClickSectionBreakPoints': WrapCommand.wrapCommand(HandleClickSectionBreakPoints.handleClickSectionBreakPoints),

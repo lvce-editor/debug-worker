@@ -29,7 +29,11 @@ test.skip('handlePaused updates state correctly', async () => {
         },
       }
     }
-    if (method === 'ExtensionHostManagement.activateByEvent' || method === 'Run And Debug.handleScriptParsed' || method === 'Run And Debug.handlePaused') {
+    if (
+      method === 'ExtensionHostManagement.activateByEvent' ||
+      method === 'Run And Debug.handleScriptParsed' ||
+      method === 'Run And Debug.handlePaused'
+    ) {
       return
     }
     if (method === 'ExtensionHostDebug.evaluate') {

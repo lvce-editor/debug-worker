@@ -19,7 +19,11 @@ const getFlags = (isExpanded: boolean, isExpandable: boolean, isFocused: boolean
   return flags
 }
 
-export const getVisibleScopeItems = (scopeChain: readonly ScopeChainItem[], expandedIds: readonly string[], focusedIndex: number): readonly Scope[] => {
+export const getVisibleScopeItems = (
+  scopeChain: readonly ScopeChainItem[],
+  expandedIds: readonly string[],
+  focusedIndex: number,
+): readonly Scope[] => {
   const minLineY = 0
   const maxLineY = scopeChain.length
   const visible: Scope[] = []

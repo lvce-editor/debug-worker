@@ -13,7 +13,12 @@ const unknownScript: ParsedScript = {
   url: 'unknown',
 }
 
-export const getRunAndDebugVisibleRowsCallStack = (state: RunAndDebugState, startingIndex: number, topLevelCount: number, topLevelIndex: number): readonly DebugRow[] => {
+export const getRunAndDebugVisibleRowsCallStack = (
+  state: RunAndDebugState,
+  startingIndex: number,
+  topLevelCount: number,
+  topLevelIndex: number,
+): readonly DebugRow[] => {
   const { callStack, callStackExpanded, callStackVisible, parsedScripts } = state
 
   if (!callStackVisible) {

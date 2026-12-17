@@ -5,20 +5,21 @@ export const name = 'sample.debug-provider-watch-expression-add'
 // Skip reason: Requires the integrated debugger and its sample debug-provider extension.
 export const skip = 1
 
-export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, SideBar }) => {
+export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, RunAndDebug, SideBar }) => {
   // arrange
   await SideBar.open('Explorer')
   const tmpDir = await FileSystem.getTmpDir()
-  await Command.execute('Workspace.setUri', tmpDir)
   const extensionUrl = new URL(`../fixtures/${name}`, import.meta.url).href
   await Extension.addWebExtension(extensionUrl)
+  // eslint-disable-next-line e2e/prefer-typed-api -- Workspace.setUri is not typed in the pinned @lvce-editor/test-with-playwright 12.x
+  await Command.execute('Workspace.setUri', tmpDir)
   await SideBar.open('Run And Debug')
   const debugButtonOne = Locator('.DebugButton').nth(0)
   await expect(debugButtonOne).toHaveAttribute('title', 'Resume')
-  await Command.execute('Run And Debug.handleClickSectionWatch')
+  await RunAndDebug.handleClickSectionWatch()
 
   // act
-  await Command.execute('Run And Debug.addWatchExpression', '')
+  await RunAndDebug.addWatchExpression('')
 
   // assert
   const input = Locator('#WatchExpressionInput')
@@ -27,7 +28,7 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
 
   // act
   await Command.execute('Run And Debug.handleWatchValueChange', '1 + 1')
-  await Command.execute('Run And Debug.acceptWatchExpressionEdit')
+  await RunAndDebug.acceptWatchExpressionEdit()
 
   // assert
   const rows = Locator('.DebugRow')

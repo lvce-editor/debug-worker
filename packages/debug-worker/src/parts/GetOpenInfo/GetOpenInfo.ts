@@ -7,7 +7,11 @@ import { isSupportedOpenUri } from '../IsSupportedOpenUri/IsSupportedOpenUri.ts'
 export const getOpenInfo = (id: number, parsedScripts: ParsedScriptMap, item: CallStackItem): OpenInfo => {
   const { location } = item
   const { columnNumber, lineNumber, scriptId } = location
-  const { scriptLanguage, url } = parsedScripts[scriptId]
+  const script = parsedScripts[scriptId]
+  if (!script) {
+    throw new Error(`script ${scriptId} not found`)
+  }
+  const { scriptLanguage, url } = script
 
   if (isSupportedOpenUri(url)) {
     return {

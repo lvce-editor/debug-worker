@@ -1,10 +1,14 @@
-import { test, expect } from '@jest/globals'
+import { beforeEach, test, expect } from '@jest/globals'
 import type { RunAndDebugState } from '../src/parts/RunAndDebugState/RunAndDebugState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import * as RunAndDebugStates from '../src/parts/RunAndDebugStates/RunAndDebugStates.ts'
 import { saveState } from '../src/parts/SaveState/SaveState.ts'
 import { SaveStateReasonHotReload, SaveStateReasonWindowReload } from '../src/parts/SaveStateReason/SaveStateReason.ts'
 import { FocusDebugWatchInput } from '../src/parts/WhenExpression/WhenExpression.ts'
+
+beforeEach(() => {
+  RunAndDebugStates.clear()
+})
 
 test('saveState with hot reload preserves all state including focus and editing', () => {
   const id = 1

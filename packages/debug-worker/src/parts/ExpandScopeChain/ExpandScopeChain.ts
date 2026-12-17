@@ -19,6 +19,7 @@ export const expandScopeChain = async (
   const { objectId } = scopeChain[scopeChainIndex]
   const newExpandedIds = [...expandedIds, objectId]
   const newState: RunAndDebugState = {
+    // eslint-disable-next-line virtual-dom/no-stale-state-after-await -- commands run through ViewletRegistry.wrapCommand, which only passes the captured state; moving to a latest-state API is a separate refactor
     ...state,
     expandedIds: newExpandedIds,
     focus: WhenExpression.FocusDebugRow,

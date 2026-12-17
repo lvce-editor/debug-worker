@@ -8,7 +8,11 @@ import * as VirtualDomElements from '../VirtualDomElements/VirtualDomElements.ts
 
 const viewClassName = MergeClassNames.mergeClassNames('Viewlet', 'RunAndDebug')
 
-export const getRunAndDebugVirtualDom2 = (rows: readonly DebugRow[], selectedIndex: number, tokenColoringEnabled: boolean): readonly VirtualDomNode[] => {
+export const getRunAndDebugVirtualDom2 = (
+  rows: readonly DebugRow[],
+  selectedIndex: number,
+  tokenColoringEnabled: boolean,
+): readonly VirtualDomNode[] => {
   return [
     {
       childCount: rows.length,

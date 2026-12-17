@@ -9,6 +9,7 @@ const emptyHighlight: Highlight = {
 
 export const getHighlight = (uid: number): Highlight => {
   const state = RunAndDebugStates.get(uid)
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- ViewletRegistry.get returns undefined for an unknown uid at runtime, but its type omits undefined
   if (!state) {
     return emptyHighlight
   }

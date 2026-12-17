@@ -1,4 +1,4 @@
-import { test, expect } from '@jest/globals'
+import { beforeEach, test, expect } from '@jest/globals'
 import { RendererWorker } from '@lvce-editor/rpc-registry'
 import type { RunAndDebugState } from '../src/parts/RunAndDebugState/RunAndDebugState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
@@ -6,6 +6,10 @@ import * as EditorWorker from '../src/parts/EditorWorker/EditorWorker.ts'
 import { getKey, openAtPausedLocation } from '../src/parts/OpenAtPausedLocation/OpenAtPausedLocation.ts'
 import * as RunAndDebugStates from '../src/parts/RunAndDebugStates/RunAndDebugStates.ts'
 import { createTestRpc } from './CreateTestRpc.ts'
+
+beforeEach(() => {
+  RunAndDebugStates.clear()
+})
 
 test('getKey', () => {
   const mockKey = 1

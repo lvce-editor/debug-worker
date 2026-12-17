@@ -8,7 +8,12 @@ import * as DebugStrings from '../DebugStrings/DebugStrings.ts'
 import { getScopeRenderer } from '../GetScopeRenderer/GetScopeRenderer.ts'
 import * as GetVisibleScopeItems from '../GetVisibleScopeItems/GetVisibleScopeItems.ts'
 
-export const getRunAndDebugVisibleRowsScope = (state: RunAndDebugState, startingIndex: number, topLevelCount: number, topLevelIndex: number): readonly DebugRow[] => {
+export const getRunAndDebugVisibleRowsScope = (
+  state: RunAndDebugState,
+  startingIndex: number,
+  topLevelCount: number,
+  topLevelIndex: number,
+): readonly DebugRow[] => {
   const { debugState, expandedIds, scopeChain, scopeExpanded, scopeFocusedIndex, scopeVisible } = state
   if (!scopeVisible) {
     return []
