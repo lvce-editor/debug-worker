@@ -7,7 +7,12 @@ import * as DebugStrings from '../DebugStrings/DebugStrings.ts'
 import * as ExceptionBreakPoints from '../ExceptionBreakPoints/ExceptionBreakPoints.ts'
 import * as InputName from '../InputName/InputName.ts'
 
-export const getRunAndDebugVisibleRowsBreakPoints = (state: RunAndDebugState, startIndex: number, topLevelCount: number, topLevelIndex: number): readonly DebugRow[] => {
+export const getRunAndDebugVisibleRowsBreakPoints = (
+  state: RunAndDebugState,
+  startIndex: number,
+  topLevelCount: number,
+  topLevelIndex: number,
+): readonly DebugRow[] => {
   const { breakPointsExpanded, breakPointsVisible, exceptionBreakPoints } = state
 
   if (!breakPointsVisible) {

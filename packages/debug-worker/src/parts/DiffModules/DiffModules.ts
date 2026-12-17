@@ -6,7 +6,14 @@ import * as DiffSelection from '../DiffSelection/DiffSelection.ts'
 import * as DiffType from '../DiffType/DiffType.ts'
 import * as DiffValue from '../DiffValue/DiffValue.ts'
 
-export const modules = [DiffItems.isEqual, DiffFocusContext.isEqual, DiffValue.isEqual, DiffFocus.isEqual, DiffSelection.isEqual, DiffPauseOnExceptions.isEqual]
+export const modules = [
+  DiffItems.isEqual,
+  DiffFocusContext.isEqual,
+  DiffValue.isEqual,
+  DiffFocus.isEqual,
+  DiffSelection.isEqual,
+  DiffPauseOnExceptions.isEqual,
+]
 
 export const numbers = [
   DiffItems.diffType,

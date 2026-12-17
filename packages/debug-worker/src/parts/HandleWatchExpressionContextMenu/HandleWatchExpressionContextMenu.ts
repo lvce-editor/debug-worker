@@ -4,7 +4,12 @@ import * as MenuEntryId from '../MenuEntryId/MenuEntryId.ts'
 import { parseIndex } from '../ParseIndex/ParseIndex.ts'
 import * as RunAndDebugStates from '../RunAndDebugStates/RunAndDebugStates.ts'
 
-export const handleWatchExpressionContextMenu = async (state: RunAndDebugState, x: number, y: number, dataIndex: string): Promise<RunAndDebugState> => {
+export const handleWatchExpressionContextMenu = async (
+  state: RunAndDebugState,
+  x: number,
+  y: number,
+  dataIndex: string,
+): Promise<RunAndDebugState> => {
   const { uid } = state
   const index = parseIndex(dataIndex)
   const newState: RunAndDebugState = {

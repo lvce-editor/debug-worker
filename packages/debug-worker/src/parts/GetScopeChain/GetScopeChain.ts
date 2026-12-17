@@ -20,7 +20,7 @@ export const getScopeChain = (
   params: Partial<DebugPausedStatus>,
   thisObject: DebugValue,
   scopeChain: readonly DebugScope[],
-  knownProperties: Readonly<Record<string, DebugProperties>>,
+  knownProperties: Readonly<Record<string, DebugProperties | undefined>>,
   descriptionLength: number,
 ): readonly ScopeChainItem[] => {
   const elements: ScopeChainItem[] = []

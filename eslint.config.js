@@ -76,6 +76,13 @@ export default defineConfig([
     },
   },
   {
+    // @lvce-editor/test-with-playwright 12.x pins @playwright/test 1.57.0; the override keeps it on the 1.60.0 browser build used by the e2e package
+    files: ['package.json'],
+    rules: {
+      'eslint-config/no-overrides': 'off',
+    },
+  },
+  {
     files: ['packages/debug-worker/src/parts/RenderDebugValue/RenderDebugValue.ts'],
     rules: {
       'virtual-dom/no-object-attribute-values': 'off',

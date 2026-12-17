@@ -9,7 +9,5 @@ export const copyWatchExpression = async (state: RunAndDebugState, index: number
   }
 
   const watchExpression = watchExpressions[index]
-  if (watchExpression) {
-    await copyTextToClipboard(watchExpression.expression)
-  }
+  await copyTextToClipboard(watchExpression.expression)
 }

@@ -47,4 +47,4 @@ export interface DebugPausedStatus {
   readonly status?: string
 }
 
-export type ScopeCache = Readonly<Record<string, readonly ScopeChainItem[]>>
+export type ScopeCache = Readonly<Record<string, readonly ScopeChainItem[] | undefined>>

@@ -29,7 +29,8 @@ test('renderMissingDebugProvider', () => {
     {
       childCount: 2,
       className: 'MissingDebugProvider',
-      style: 'display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;white-space:normal;line-height:1.4;color:var(--TitleBarForeground);',
+      style:
+        'display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;white-space:normal;line-height:1.4;color:var(--TitleBarForeground);',
       type: VirtualDomElements.Div,
     },
     {

@@ -4,22 +4,82 @@ import { tokenizeValue } from '../src/parts/TokenizeValue/TokenizeValue.ts'
 // Basic tokenization tests
 test('tokenizes function declaration', () => {
   const result = tokenizeValue('function abc(){}')
-  expect(result).toEqual(['function', 'Function', ' ', 'WhiteSpace', 'abc', 'Identifier', '(', 'Punctuation', ')', 'Punctuation', '{', 'Punctuation', '}', 'Punctuation'])
+  expect(result).toEqual([
+    'function',
+    'Function',
+    ' ',
+    'WhiteSpace',
+    'abc',
+    'Identifier',
+    '(',
+    'Punctuation',
+    ')',
+    'Punctuation',
+    '{',
+    'Punctuation',
+    '}',
+    'Punctuation',
+  ])
 })
 
 test('tokenizes variable declaration', () => {
   const result = tokenizeValue('let x = 42')
-  expect(result).toEqual(['let', 'Keyword', ' ', 'WhiteSpace', 'x', 'Identifier', ' ', 'WhiteSpace', '=', 'Operator', ' ', 'WhiteSpace', '42', 'Number'])
+  expect(result).toEqual([
+    'let',
+    'Keyword',
+    ' ',
+    'WhiteSpace',
+    'x',
+    'Identifier',
+    ' ',
+    'WhiteSpace',
+    '=',
+    'Operator',
+    ' ',
+    'WhiteSpace',
+    '42',
+    'Number',
+  ])
 })
 
 test('tokenizes const declaration', () => {
   const result = tokenizeValue('const PI = 3.14159')
-  expect(result).toEqual(['const', 'Keyword', ' ', 'WhiteSpace', 'PI', 'Identifier', ' ', 'WhiteSpace', '=', 'Operator', ' ', 'WhiteSpace', '3.14159', 'Number'])
+  expect(result).toEqual([
+    'const',
+    'Keyword',
+    ' ',
+    'WhiteSpace',
+    'PI',
+    'Identifier',
+    ' ',
+    'WhiteSpace',
+    '=',
+    'Operator',
+    ' ',
+    'WhiteSpace',
+    '3.14159',
+    'Number',
+  ])
 })
 
 test('tokenizes var declaration', () => {
   const result = tokenizeValue('var message = "hello"')
-  expect(result).toEqual(['var', 'Keyword', ' ', 'WhiteSpace', 'message', 'Identifier', ' ', 'WhiteSpace', '=', 'Operator', ' ', 'WhiteSpace', '"hello"', 'String'])
+  expect(result).toEqual([
+    'var',
+    'Keyword',
+    ' ',
+    'WhiteSpace',
+    'message',
+    'Identifier',
+    ' ',
+    'WhiteSpace',
+    '=',
+    'Operator',
+    ' ',
+    'WhiteSpace',
+    '"hello"',
+    'String',
+  ])
 })
 
 // String tests

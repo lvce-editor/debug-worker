@@ -80,7 +80,9 @@ test('getDebugPropertyValueLabel - class instance', () => {
     },
     type: 'object',
   }
-  expect(GetDebugPropertyValueLabel.getDebugPropertyValueLabel(value, mockState.maxDescriptionLength)).toBe('IncomingMessage {_readableState:ReadableState}')
+  expect(GetDebugPropertyValueLabel.getDebugPropertyValueLabel(value, mockState.maxDescriptionLength)).toBe(
+    'IncomingMessage {_readableState:ReadableState}',
+  )
 })
 
 test('getDebugPropertyValueLabel - function', () => {

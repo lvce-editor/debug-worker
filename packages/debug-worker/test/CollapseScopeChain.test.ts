@@ -13,7 +13,16 @@ test('collapseScopeChain', () => {
     { flags: 0, indent: 2, key: 'scope3', label: 'scope3', objectId: 'scope3', type: 1, value: 'scope3', valueType: 'object' },
     { flags: 0, indent: 1, key: 'scope4', label: 'scope4', objectId: 'scope4', type: 1, value: 'scope4', valueType: 'object' },
   ]
-  const element: ScopeChainItem = { flags: 0, indent: 1, key: 'scope2', label: 'scope2', objectId: 'scope2', type: 1, value: 'scope2', valueType: 'object' }
+  const element: ScopeChainItem = {
+    flags: 0,
+    indent: 1,
+    key: 'scope2',
+    label: 'scope2',
+    objectId: 'scope2',
+    type: 1,
+    value: 'scope2',
+    valueType: 'object',
+  }
   const index = 1
 
   const result = collapseScopeChain(state, expandedIds, scopeChain, element, index, 0)
@@ -38,7 +47,16 @@ test('collapseScopeChain - no children to collapse', () => {
     { flags: 0, indent: 0, key: 'scope1', label: 'scope1', objectId: 'scope1', type: 1, value: 'scope1', valueType: 'object' },
     { flags: 0, indent: 1, key: 'scope2', label: 'scope2', objectId: 'scope2', type: 1, value: 'scope2', valueType: 'object' },
   ]
-  const element: ScopeChainItem = { flags: 0, indent: 1, key: 'scope2', label: 'scope2', objectId: 'scope2', type: 1, value: 'scope2', valueType: 'object' }
+  const element: ScopeChainItem = {
+    flags: 0,
+    indent: 1,
+    key: 'scope2',
+    label: 'scope2',
+    objectId: 'scope2',
+    type: 1,
+    value: 'scope2',
+    valueType: 'object',
+  }
   const index = 1
 
   const result = collapseScopeChain(state, expandedIds, scopeChain, element, index, 0)

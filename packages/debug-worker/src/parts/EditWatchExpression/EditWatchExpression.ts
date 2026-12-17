@@ -6,7 +6,7 @@ import * as WhenExpression from '../WhenExpression/WhenExpression.ts'
 
 export const editWatchExpression = (state: RunAndDebugState, index: number): RunAndDebugState => {
   const { watchExpressions } = state
-  const item = watchExpressions[index]
+  const item = watchExpressions[index] as WatchExpression | undefined
   if (!item) {
     return state
   }
