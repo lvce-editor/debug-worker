@@ -18,7 +18,7 @@ test('restoreState restores watch expressions, focus and editing value', () => {
     ],
   }
   const result = restoreState(savedState)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     breakPointsExpanded: false,
     editingValue: 'a + b',
     focus: 0, // TODO

@@ -4,7 +4,7 @@ import * as VirtualDomElements from '../src/parts/VirtualDomElements/VirtualDomE
 
 test('getChevronDownVirtualDom', () => {
   const result = GetChevronVirtualDom.getChevronDownVirtualDom()
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 0,
     className: 'Chevron MaskIconChevronDown',
     type: VirtualDomElements.Div,
@@ -13,7 +13,7 @@ test('getChevronDownVirtualDom', () => {
 
 test('getChevronDownVirtualDom with extra class', () => {
   const result = GetChevronVirtualDom.getChevronDownVirtualDom('extra')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 0,
     className: 'Chevron MaskIconChevronDown extra',
     type: VirtualDomElements.Div,
@@ -22,7 +22,7 @@ test('getChevronDownVirtualDom with extra class', () => {
 
 test('getChevronRightVirtualDom', () => {
   const result = GetChevronVirtualDom.getChevronRightVirtualDom()
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 0,
     className: 'Chevron MaskIconChevronRight',
     type: VirtualDomElements.Div,
@@ -31,7 +31,7 @@ test('getChevronRightVirtualDom', () => {
 
 test('getChevronRightVirtualDom with extra class', () => {
   const result = GetChevronVirtualDom.getChevronRightVirtualDom('extra')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     childCount: 0,
     className: 'Chevron MaskIconChevronRight extra',
     type: VirtualDomElements.Div,

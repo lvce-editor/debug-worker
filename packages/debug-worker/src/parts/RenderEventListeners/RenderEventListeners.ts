@@ -4,36 +4,12 @@ import * as DomEventListenerFunctions from '../DomEventListenerFunctions/DomEven
 export const renderEventListeners = (): readonly DomEventListener[] => {
   return [
     {
-      name: DomEventListenerFunctions.HandleClickContinue,
-      params: ['handleClickContinue'],
-    },
-    {
       name: DomEventListenerFunctions.HandleClickDebugButton,
       params: ['handleClickDebugButton', 'event.target.name'],
     },
     {
-      name: DomEventListenerFunctions.HandleClickPause,
-      params: ['handleClickPause'],
-    },
-    {
-      name: DomEventListenerFunctions.HandleClickStepOver,
-      params: ['handleClickStepOver'],
-    },
-    {
-      name: DomEventListenerFunctions.HandleClickStepInto,
-      params: ['handleClickStepInto'],
-    },
-    {
-      name: DomEventListenerFunctions.HandleClickStepOut,
-      params: ['handleClickStepOut'],
-    },
-    {
       name: DomEventListenerFunctions.HandleClickSectionWatch,
-      params: ['HandleClickSectionWatch'],
-    },
-    {
-      name: DomEventListenerFunctions.HandleClickSectionBreakPoints,
-      params: ['handleClickSectionBreakpoints'],
+      params: ['handleClickSectionWatch'],
     },
     {
       name: DomEventListenerFunctions.HandleClickSectionScope,

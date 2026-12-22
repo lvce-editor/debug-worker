@@ -4,7 +4,7 @@ import { tokenizeValue } from '../src/parts/TokenizeValue/TokenizeValue.ts'
 // Basic tokenization tests
 test('tokenizes function declaration', () => {
   const result = tokenizeValue('function abc(){}')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'function',
     'Function',
     ' ',
@@ -24,7 +24,7 @@ test('tokenizes function declaration', () => {
 
 test('tokenizes variable declaration', () => {
   const result = tokenizeValue('let x = 42')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'let',
     'Keyword',
     ' ',
@@ -44,7 +44,7 @@ test('tokenizes variable declaration', () => {
 
 test('tokenizes const declaration', () => {
   const result = tokenizeValue('const PI = 3.14159')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'const',
     'Keyword',
     ' ',
@@ -64,7 +64,7 @@ test('tokenizes const declaration', () => {
 
 test('tokenizes var declaration', () => {
   const result = tokenizeValue('var message = "hello"')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'var',
     'Keyword',
     ' ',
@@ -85,69 +85,69 @@ test('tokenizes var declaration', () => {
 // String tests
 test('tokenizes double quoted strings', () => {
   const result = tokenizeValue('"hello world"')
-  expect(result).toEqual(['"hello world"', 'String'])
+  expect(result).toStrictEqual(['"hello world"', 'String'])
 })
 
 test('tokenizes single quoted strings', () => {
   const result = tokenizeValue("'hello world'")
-  expect(result).toEqual(["'hello world'", 'String'])
+  expect(result).toStrictEqual(["'hello world'", 'String'])
 })
 
 test('tokenizes template literals', () => {
   const result = tokenizeValue('`hello ${name}`')
-  expect(result).toEqual(['`hello ${name}`', 'String'])
+  expect(result).toStrictEqual(['`hello ${name}`', 'String'])
 })
 
 test('tokenizes escaped strings', () => {
   const result = tokenizeValue('"hello\\nworld"')
-  expect(result).toEqual(['"hello\\nworld"', 'String'])
+  expect(result).toStrictEqual(['"hello\\nworld"', 'String'])
 })
 
 test('tokenizes empty string', () => {
   const result = tokenizeValue('""')
-  expect(result).toEqual(['""', 'String'])
+  expect(result).toStrictEqual(['""', 'String'])
 })
 
 // Number tests
 test('tokenizes integers', () => {
   const result = tokenizeValue('123')
-  expect(result).toEqual(['123', 'Number'])
+  expect(result).toStrictEqual(['123', 'Number'])
 })
 
 test('tokenizes decimals', () => {
   const result = tokenizeValue('123.456')
-  expect(result).toEqual(['123.456', 'Number'])
+  expect(result).toStrictEqual(['123.456', 'Number'])
 })
 
 test('tokenizes scientific notation', () => {
   const result = tokenizeValue('1.23e-10')
-  expect(result).toEqual(['1.23e-10', 'Number'])
+  expect(result).toStrictEqual(['1.23e-10', 'Number'])
 })
 
 test('tokenizes hex numbers', () => {
   const result = tokenizeValue('0xFF')
-  expect(result).toEqual(['0xFF', 'Number'])
+  expect(result).toStrictEqual(['0xFF', 'Number'])
 })
 
 test('tokenizes binary numbers', () => {
   const result = tokenizeValue('0b1010')
-  expect(result).toEqual(['0b1010', 'Number'])
+  expect(result).toStrictEqual(['0b1010', 'Number'])
 })
 
 test('tokenizes octal numbers', () => {
   const result = tokenizeValue('0o755')
-  expect(result).toEqual(['0o755', 'Number'])
+  expect(result).toStrictEqual(['0o755', 'Number'])
 })
 
 test('tokenizes negative numbers', () => {
   const result = tokenizeValue('-42')
-  expect(result).toEqual(['-', 'Operator', '42', 'Number'])
+  expect(result).toStrictEqual(['-', 'Operator', '42', 'Number'])
 })
 
 // Operator tests
 test('tokenizes arithmetic operators', () => {
   const result = tokenizeValue('a + b - c * d / e')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'a',
     'Identifier',
     ' ',
@@ -187,7 +187,7 @@ test('tokenizes arithmetic operators', () => {
 
 test('tokenizes comparison operators', () => {
   const result = tokenizeValue('a == b && c !== d')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'a',
     'Identifier',
     ' ',
@@ -219,7 +219,7 @@ test('tokenizes comparison operators', () => {
 
 test('tokenizes assignment operators', () => {
   const result = tokenizeValue('x += y -= z *= w')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'x',
     'Identifier',
     ' ',
@@ -251,7 +251,7 @@ test('tokenizes assignment operators', () => {
 
 test('tokenizes logical operators', () => {
   const result = tokenizeValue('a && b || !c')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'a',
     'Identifier',
     ' ',
@@ -277,7 +277,7 @@ test('tokenizes logical operators', () => {
 
 test('tokenizes bitwise operators', () => {
   const result = tokenizeValue('a & b | c ^ d')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'a',
     'Identifier',
     ' ',
@@ -309,7 +309,7 @@ test('tokenizes bitwise operators', () => {
 
 test('tokenizes shift operators', () => {
   const result = tokenizeValue('a << b >> c >>> d')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'a',
     'Identifier',
     ' ',
@@ -341,7 +341,7 @@ test('tokenizes shift operators', () => {
 
 test('tokenizes arrow function', () => {
   const result = tokenizeValue('x => x * 2')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'x',
     'Identifier',
     ' ',
@@ -365,18 +365,18 @@ test('tokenizes arrow function', () => {
 
 test('tokenizes nullish coalescing', () => {
   const result = tokenizeValue('a ?? b')
-  expect(result).toEqual(['a', 'Identifier', ' ', 'WhiteSpace', '??', 'Operator', ' ', 'WhiteSpace', 'b', 'Identifier'])
+  expect(result).toStrictEqual(['a', 'Identifier', ' ', 'WhiteSpace', '??', 'Operator', ' ', 'WhiteSpace', 'b', 'Identifier'])
 })
 
 test('tokenizes optional chaining', () => {
   const result = tokenizeValue('obj?.prop')
-  expect(result).toEqual(['obj', 'Identifier', '?.', 'Operator', 'prop', 'Identifier'])
+  expect(result).toStrictEqual(['obj', 'Identifier', '?.', 'Operator', 'prop', 'Identifier'])
 })
 
 // Keyword tests
 test('tokenizes control flow keywords', () => {
   const result = tokenizeValue('if (condition) { return true; } else { return false; }')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'if',
     'Keyword',
     ' ',
@@ -432,7 +432,7 @@ test('tokenizes control flow keywords', () => {
 
 test('tokenizes loop keywords', () => {
   const result = tokenizeValue('for (let i = 0; i < 10; i++) { continue; }')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'for',
     'Keyword',
     ' ',
@@ -496,7 +496,7 @@ test('tokenizes loop keywords', () => {
 
 test('tokenizes class keywords', () => {
   const result = tokenizeValue('class MyClass extends BaseClass { constructor() { super(); } }')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'class',
     'Keyword',
     ' ',
@@ -550,7 +550,7 @@ test('tokenizes class keywords', () => {
 
 test('tokenizes async/await keywords', () => {
   const result = tokenizeValue('async function fetchData() { const result = await api.get(); }')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'async',
     'Keyword',
     ' ',
@@ -609,17 +609,17 @@ test('tokenizes async/await keywords', () => {
 // Comment tests
 test('tokenizes single line comments', () => {
   const result = tokenizeValue('// this is a comment')
-  expect(result).toEqual(['// this is a comment', 'Comment'])
+  expect(result).toStrictEqual(['// this is a comment', 'Comment'])
 })
 
 test('tokenizes multi-line comments', () => {
   const result = tokenizeValue('/* multi\nline\ncomment */')
-  expect(result).toEqual(['/* multi\nline\ncomment */', 'Comment'])
+  expect(result).toStrictEqual(['/* multi\nline\ncomment */', 'Comment'])
 })
 
 test('tokenizes code with comments', () => {
   const result = tokenizeValue('let x = 1; // comment\nlet y = 2;')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'let',
     'Keyword',
     ' ',
@@ -664,7 +664,7 @@ test('tokenizes code with comments', () => {
 // Object and array tests
 test('tokenizes object literal', () => {
   const result = tokenizeValue('{name: "John", age: 30}')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     '{',
     'Punctuation',
     'name',
@@ -694,7 +694,7 @@ test('tokenizes object literal', () => {
 
 test('tokenizes array literal', () => {
   const result = tokenizeValue('[1, 2, 3]')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     '[',
     'Punctuation',
     '1',
@@ -718,7 +718,7 @@ test('tokenizes array literal', () => {
 
 test('tokenizes nested objects', () => {
   const result = tokenizeValue('{user: {name: "John", settings: {theme: "dark"}}}')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     '{',
     'Punctuation',
     'user',
@@ -769,43 +769,43 @@ test('tokenizes nested objects', () => {
 // Identifier tests
 test('tokenizes identifiers with underscores', () => {
   const result = tokenizeValue('user_name _private $jquery')
-  expect(result).toEqual(['user_name', 'Identifier', ' ', 'WhiteSpace', '_private', 'Identifier', ' ', 'WhiteSpace', '$jquery', 'Identifier'])
+  expect(result).toStrictEqual(['user_name', 'Identifier', ' ', 'WhiteSpace', '_private', 'Identifier', ' ', 'WhiteSpace', '$jquery', 'Identifier'])
 })
 
 test('tokenizes identifiers with numbers', () => {
   const result = tokenizeValue('user123 123user')
-  expect(result).toEqual(['user123', 'Identifier', ' ', 'WhiteSpace', '123', 'Number', 'user', 'Identifier'])
+  expect(result).toStrictEqual(['user123', 'Identifier', ' ', 'WhiteSpace', '123', 'Number', 'user', 'Identifier'])
 })
 
 test('tokenizes whitespace only', () => {
   const result = tokenizeValue('   \n\t  ')
-  expect(result).toEqual(['   \n\t  ', 'WhiteSpace'])
+  expect(result).toStrictEqual(['   \n\t  ', 'WhiteSpace'])
 })
 
 test('tokenizes single character', () => {
   const result = tokenizeValue('a')
-  expect(result).toEqual(['a', 'Identifier'])
+  expect(result).toStrictEqual(['a', 'Identifier'])
 })
 
 test('tokenizes single operator', () => {
   const result = tokenizeValue('+')
-  expect(result).toEqual(['+', 'Operator'])
+  expect(result).toStrictEqual(['+', 'Operator'])
 })
 
 test('tokenizes single punctuation', () => {
   const result = tokenizeValue(';')
-  expect(result).toEqual([';', 'Punctuation'])
+  expect(result).toStrictEqual([';', 'Punctuation'])
 })
 
 test('tokenizes unknown characters', () => {
   const result = tokenizeValue('@#$%')
-  expect(result).toEqual(['@', 'Punctuation', '#', 'Punctuation', '$', 'Identifier', '%', 'Operator'])
+  expect(result).toStrictEqual(['@', 'Punctuation', '#', 'Punctuation', '$', 'Identifier', '%', 'Operator'])
 })
 
 // Complex expressions
 test('tokenizes complex mathematical expression', () => {
   const result = tokenizeValue('result = (a + b) * (c - d) / e')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'result',
     'Identifier',
     ' ',
@@ -861,7 +861,7 @@ test('tokenizes complex mathematical expression', () => {
 
 test('tokenizes function call with arguments', () => {
   const result = tokenizeValue('calculate(a, b, "string", 123)')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'calculate',
     'Identifier',
     '(',
@@ -893,7 +893,7 @@ test('tokenizes function call with arguments', () => {
 
 test('tokenizes ternary operator', () => {
   const result = tokenizeValue('condition ? value1 : value2')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'condition',
     'Identifier',
     ' ',
@@ -917,12 +917,12 @@ test('tokenizes ternary operator', () => {
 
 test('tokenizes template literal with expressions', () => {
   const result = tokenizeValue('`Hello ${name}, you are ${age} years old`')
-  expect(result).toEqual(['`Hello ${name}, you are ${age} years old`', 'String'])
+  expect(result).toStrictEqual(['`Hello ${name}, you are ${age} years old`', 'String'])
 })
 
 test('tokenizes destructuring assignment', () => {
   const result = tokenizeValue('const {name, age} = user')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'const',
     'Keyword',
     ' ',
@@ -952,7 +952,7 @@ test('tokenizes destructuring assignment', () => {
 
 test('tokenizes array destructuring', () => {
   const result = tokenizeValue('const [first, second] = array')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'const',
     'Keyword',
     ' ',
@@ -982,7 +982,7 @@ test('tokenizes array destructuring', () => {
 
 test('tokenizes spread operator', () => {
   const result = tokenizeValue('const newArray = [...oldArray, newItem]')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'const',
     'Keyword',
     ' ',
@@ -1014,7 +1014,7 @@ test('tokenizes spread operator', () => {
 
 test('tokenizes rest parameters', () => {
   const result = tokenizeValue('function sum(...numbers) { return numbers.reduce((a, b) => a + b, 0); }')
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'function',
     'Function',
     ' ',

@@ -19,12 +19,12 @@ export const getKeyBindings = (): readonly KeyBinding[] => {
       when: WhenExpression.FocusDebugRow,
     },
     {
-      command: 'Run And Debug.focusFirst',
+      command: 'Run And Debug.selectFirstIndex',
       key: KeyCode.Home,
       when: WhenExpression.FocusDebugRow,
     },
     {
-      command: 'Run And Debug.focusLast',
+      command: 'Run And Debug.selectLastIndex',
       key: KeyCode.End,
       when: WhenExpression.FocusDebugRow,
     },
@@ -36,26 +36,6 @@ export const getKeyBindings = (): readonly KeyBinding[] => {
     {
       command: 'Run And Debug.selectNextRow',
       key: KeyCode.DownArrow,
-      when: WhenExpression.FocusDebugRow,
-    },
-    {
-      command: 'Run And Debug.expandAll',
-      key: KeyModifier.CtrlCmd | KeyCode.Star,
-      when: WhenExpression.FocusDebugRow,
-    },
-    {
-      command: 'Run And Debug.expandRecursively',
-      key: KeyModifier.Alt | KeyCode.RightArrow,
-      when: WhenExpression.FocusDebugRow,
-    },
-    {
-      command: 'Run And Debug.collapseAll',
-      key: KeyModifier.CtrlCmd | KeyCode.LeftArrow,
-      when: WhenExpression.FocusDebugRow,
-    },
-    {
-      command: 'Run And Debug.handlePaste',
-      key: KeyModifier.CtrlCmd | KeyCode.KeyV,
       when: WhenExpression.FocusDebugRow,
     },
     {
@@ -76,16 +56,6 @@ export const getKeyBindings = (): readonly KeyBinding[] => {
     {
       command: 'Run And Debug.handleDelete',
       key: KeyCode.Delete,
-      when: WhenExpression.FocusDebugRow,
-    },
-    {
-      command: 'Run And Debug.focusNone',
-      key: KeyCode.Escape,
-      when: WhenExpression.FocusDebugRow,
-    },
-    {
-      command: 'Run And Debug.handleClickCurrent',
-      key: KeyCode.Enter,
       when: WhenExpression.FocusDebugRow,
     },
     {

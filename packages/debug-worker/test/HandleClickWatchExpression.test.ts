@@ -19,7 +19,7 @@ const makeState = (): RunAndDebugState => {
 test('click valid watch expression index', async () => {
   const state = makeState()
   const result = await handleClickWatchExpression(state, '1', false)
-  expect(result.watchExpressions[1]).toEqual({ expression: 'x * y', isEditing: true, value: 10 })
+  expect(result.watchExpressions[1]).toStrictEqual({ expression: 'x * y', isEditing: true, value: 10 })
   expect(result.focus).toBe(FocusDebugWatchInput)
   expect(result.inputSource).toBe(Script)
   expect(result.editingValue).toBe('x * y')

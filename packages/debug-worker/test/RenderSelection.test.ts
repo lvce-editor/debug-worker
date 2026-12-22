@@ -9,7 +9,7 @@ test('renderSelection returns correct selection command', () => {
   const newState = { ...oldState, editingselectionend: 10, editingselectionstart: 5 }
 
   const result = renderSelection(oldState, newState)
-  expect(result).toEqual(['Viewlet.setSelectionByName', 0, '', 5, 10])
+  expect(result).toStrictEqual(['Viewlet.setSelectionByName', 0, '', 5, 10])
 })
 
 test('renderSelection works with zero values', () => {
@@ -17,7 +17,7 @@ test('renderSelection works with zero values', () => {
   const newState = { ...oldState, editingselectionend: 0, editingselectionstart: 0 }
 
   const result = renderSelection(oldState, newState)
-  expect(result).toEqual(['Viewlet.setSelectionByName', 0, '', 0, 0])
+  expect(result).toStrictEqual(['Viewlet.setSelectionByName', 0, '', 0, 0])
 })
 
 test('renderSelection first element is Viewlet.setSelectionByName', () => {

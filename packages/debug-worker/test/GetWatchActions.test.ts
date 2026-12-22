@@ -4,12 +4,12 @@ import * as InputName from '../src/parts/InputName/InputName.ts'
 
 test('should return empty array when watch is not expanded', () => {
   const actions = getWatchActions(false)
-  expect(actions).toEqual([])
+  expect(actions).toStrictEqual([])
 })
 
 test('should return actions when watch is expanded', () => {
   const actions = getWatchActions(true)
-  expect(actions).toEqual([
+  expect(actions).toStrictEqual([
     {
       icon: '+',
       id: InputName.AddWatchExpression,

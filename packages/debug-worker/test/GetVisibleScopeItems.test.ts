@@ -4,7 +4,7 @@ import * as GetVisibleScopeItems from '../src/parts/GetVisibleScopeItems/GetVisi
 
 test('getVisibleScopeItems - empty scope chain', () => {
   const result = GetVisibleScopeItems.getVisibleScopeItems([], [], 0)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getVisibleScopeItems - single item not expanded', () => {
@@ -22,7 +22,7 @@ test('getVisibleScopeItems - single item not expanded', () => {
     },
   ]
   const result = GetVisibleScopeItems.getVisibleScopeItems(scopeChain, [], 0)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       flags: 6,
       indent: 0,
@@ -52,7 +52,7 @@ test('getVisibleScopeItems - single item expanded', () => {
     },
   ]
   const result = GetVisibleScopeItems.getVisibleScopeItems(scopeChain, ['1'], 0)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       flags: 5,
       indent: 0,
@@ -104,7 +104,7 @@ test('getVisibleScopeItems - multiple items with different states', () => {
     },
   ]
   const result = GetVisibleScopeItems.getVisibleScopeItems(scopeChain, ['1'], 1)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       flags: DebugItemFlags.Expanded,
       indent: 0,

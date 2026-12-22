@@ -15,7 +15,7 @@ test('should return virtual DOM nodes for action', () => {
 
   const result = getActionDom(action)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.DebugSectionAction,
@@ -37,7 +37,7 @@ test('should handle action with different properties', () => {
 
   const result = getActionDom(action)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.DebugSectionAction,
@@ -59,7 +59,7 @@ test('should handle action with empty strings', () => {
 
   const result = getActionDom(action)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.DebugSectionAction,
@@ -81,7 +81,7 @@ test('should handle action with special characters in icon', () => {
 
   const result = getActionDom(action)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.DebugSectionAction,

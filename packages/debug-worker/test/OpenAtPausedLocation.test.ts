@@ -59,7 +59,7 @@ test('openAtPausedLocation - with call stack', async () => {
 
   await openAtPausedLocation()
 
-  expect(calledWith).toEqual([
+  expect(calledWith).toStrictEqual([
     'Main.openUri',
     {
       columnIndex: 5,

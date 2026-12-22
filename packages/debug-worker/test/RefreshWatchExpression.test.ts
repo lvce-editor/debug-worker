@@ -59,7 +59,7 @@ test('refreshWatchExpression - when paused, evaluates all expressions', async ()
   }
 
   const result = await refreshWatchExpression(state)
-  expect(result.watchExpressions).toEqual([
+  expect(result.watchExpressions).toStrictEqual([
     {
       expression: 'a + b',
       isEditing: false,

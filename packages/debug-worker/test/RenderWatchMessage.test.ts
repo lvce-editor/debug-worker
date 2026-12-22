@@ -21,7 +21,7 @@ test('renderWatchMessage', () => {
     valueType: '',
   }
   const result = renderWatchMessage(row, -1, 0)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaPosInSet: 1,
       ariaSetSize: 1,

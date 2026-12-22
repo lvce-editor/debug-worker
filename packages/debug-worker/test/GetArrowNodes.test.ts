@@ -4,7 +4,7 @@ import { getArrowNodes } from '../src/parts/GetArrowNodes/GetArrowNodes.ts'
 import * as VirtualDomElements from '../src/parts/VirtualDomElements/VirtualDomElements.ts'
 
 test('getArrowNodes', () => {
-  expect(getArrowNodes(true)).toEqual([
+  expect(getArrowNodes(true)).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.CallStackArrow,
@@ -17,6 +17,6 @@ test('getArrowNodes', () => {
     },
   ])
 
-  expect(getArrowNodes(false)).toEqual([])
-  expect(getArrowNodes(undefined)).toEqual([])
+  expect(getArrowNodes(false)).toStrictEqual([])
+  expect(getArrowNodes(undefined)).toStrictEqual([])
 })

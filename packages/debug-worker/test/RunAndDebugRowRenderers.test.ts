@@ -27,7 +27,7 @@ test('renderNoop', () => {
     valueType: '',
   }
   const result = RunAndDebugRowRenderers.renderNoop(row, -1, 0)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.DebugRow,
@@ -53,7 +53,7 @@ test('renderMessage', () => {
     valueType: '',
   }
   const result = RunAndDebugRowRenderers.renderMessage(row, -1, 0)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.DebugPausedMessage,
@@ -79,7 +79,7 @@ test('renderCallStack', () => {
     valueType: '',
   }
   const result = renderCallStack(row, -1, 0)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaLevel: 2,
       childCount: 2,
@@ -120,7 +120,7 @@ test('renderScope', () => {
     valueType: '',
   }
   const result = renderScope(row, -1, 0)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaExpanded: true,
       ariaLevel: 2,
@@ -158,7 +158,7 @@ test.skip('renderValue', () => {
     valueType: 'string',
   }
   const result = renderValue(row, -1, 0, false)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaExpanded: false,
       ariaLevel: 3,

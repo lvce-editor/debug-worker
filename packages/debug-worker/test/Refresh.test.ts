@@ -6,5 +6,5 @@ import { refresh } from '../src/parts/Refresh/Refresh.ts'
 test('refresh', async () => {
   const state: RunAndDebugState = createDefaultState()
   const result = await refresh(state)
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
 })

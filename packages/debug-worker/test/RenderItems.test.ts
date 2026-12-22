@@ -12,7 +12,7 @@ test.skip('renderItems', () => {
 
   const result = renderItems(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setDom2', 1, expect.anything()])
+  expect(result).toStrictEqual(['Viewlet.setDom2', 1, expect.anything()])
 })
 
 test.skip('getRunAndDebugVisibleRows - unavailable debug state returns message row', () => {
@@ -21,7 +21,7 @@ test.skip('getRunAndDebugVisibleRows - unavailable debug state returns message r
   const rows = getRunAndDebugVisibleRows(state)
 
   expect(rows).toHaveLength(1)
-  expect(rows[0]).toEqual({
+  expect(rows[0]).toStrictEqual({
     description: '',
     expanded: false,
     indent: 0,

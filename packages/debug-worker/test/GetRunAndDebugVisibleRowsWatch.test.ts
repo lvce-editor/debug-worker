@@ -12,7 +12,7 @@ import * as InputName from '../src/parts/InputName/InputName.ts'
 test('should return watch section with default state', () => {
   const state: RunAndDebugState = createDefaultState()
   const rows = getRunAndDebugVisibleRowsWatch(state, 0, 4, 1)
-  expect(rows).toEqual([
+  expect(rows).toStrictEqual([
     {
       actions: [],
       description: '',
@@ -38,7 +38,7 @@ test('should show no watch expression message when expanded and no expressions',
     watchExpanded: true,
   }
   const rows = getRunAndDebugVisibleRowsWatch(expandedState, 0, 4, 1)
-  expect(rows).toEqual([
+  expect(rows).toStrictEqual([
     {
       actions: expect.any(Array),
       description: '',
@@ -79,7 +79,7 @@ test.skip('should show watch expressions when expanded', async () => {
     watchExpanded: true,
   }
   const rows = getRunAndDebugVisibleRowsWatch(expandedState, 0, 4, 1)
-  expect(rows).toEqual([
+  expect(rows).toStrictEqual([
     {
       actions: [
         {
@@ -134,7 +134,7 @@ test.skip('should show input field for new watch expression', async () => {
     watchExpanded: true,
   }
   const rows = getRunAndDebugVisibleRowsWatch(expandedState, 0, 4, 1)
-  expect(rows).toEqual([
+  expect(rows).toStrictEqual([
     {
       actions: [
         {
@@ -173,13 +173,13 @@ test.skip('should show input field for new watch expression', async () => {
 test('should not show actions when watch is not expanded', () => {
   const state: RunAndDebugState = createDefaultState()
   const rows = getRunAndDebugVisibleRowsWatch(state, 0, 4, 1)
-  expect(rows[0].actions).toEqual([])
+  expect(rows[0].actions).toStrictEqual([])
 })
 
 test('getWatchActions should return empty array when watch is not expanded', () => {
   const state: RunAndDebugState = createDefaultState()
   const rows = getRunAndDebugVisibleRowsWatch(state, 0, 4, 1)
-  expect(rows[0].actions).toEqual([])
+  expect(rows[0].actions).toStrictEqual([])
 })
 
 test('getWatchActions should return actions when watch is expanded', () => {

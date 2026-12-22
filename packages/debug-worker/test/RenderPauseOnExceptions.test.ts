@@ -10,7 +10,7 @@ test.skip('renderPauseOnExceptions - None state', () => {
   const newState: RunAndDebugState = createDefaultState()
   const result = renderPauseOnExceptions(oldState, newState)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     ['viewlet.setCheckBoxValue', 0, InputName.PauseOnExceptions, false],
     ['viewlet.setCheckBoxValue', 0, InputName.PauseOnUncaughtExceptions, false],
   ])
@@ -24,7 +24,7 @@ test.skip('renderPauseOnExceptions - All state', () => {
   }
   const result = renderPauseOnExceptions(oldState, newState)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     ['viewlet.setCheckBoxValue', 0, InputName.PauseOnExceptions, true],
     ['viewlet.setCheckBoxValue', 0, InputName.PauseOnUncaughtExceptions, false],
   ])
@@ -38,7 +38,7 @@ test.skip('renderPauseOnExceptions - Uncaught state', () => {
   }
   const result = renderPauseOnExceptions(oldState, newState)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     ['viewlet.setCheckBoxValue', 0, InputName.PauseOnExceptions, false],
     ['viewlet.setCheckBoxValue', 0, InputName.PauseOnUncaughtExceptions, true],
   ])
@@ -53,7 +53,7 @@ test.skip('renderPauseOnExceptions - with different id', () => {
   }
   const result = renderPauseOnExceptions(oldState, newState)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     ['viewlet.setCheckBoxValue', 2, InputName.PauseOnExceptions, true],
     ['viewlet.setCheckBoxValue', 2, InputName.PauseOnUncaughtExceptions, false],
   ])

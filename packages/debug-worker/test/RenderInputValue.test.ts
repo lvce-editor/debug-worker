@@ -16,7 +16,7 @@ test('should return empty selector when no focus', () => {
 
   const result = renderInputValue(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setValueByName', 1, '', 'test-value'])
+  expect(result).toStrictEqual(['Viewlet.setValueByName', 1, '', 'test-value'])
 })
 
 test('should return selector when focus exists', () => {
@@ -30,5 +30,5 @@ test('should return selector when focus exists', () => {
 
   const result = renderInputValue(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setValueByName', 1, WatchExpressionInput, 'test-value'])
+  expect(result).toStrictEqual(['Viewlet.setValueByName', 1, WatchExpressionInput, 'test-value'])
 })

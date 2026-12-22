@@ -3,5 +3,5 @@ import { getNoopRows } from '../src/parts/ScopeRenderers/GetNoopRows.ts'
 
 test('getNoopRows', () => {
   const result = getNoopRows()
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })

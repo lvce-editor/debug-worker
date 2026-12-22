@@ -24,7 +24,7 @@ test('renderSectionHeading - expanded', () => {
     valueType: '',
   }
   const result = GetRunAndDebugRowSectionHeadingVirtualDom.renderSectionHeading(row, -1, 0)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaExpanded: true,
     ariaLevel: 1,
     ariaPosInSet: 1,
@@ -38,8 +38,8 @@ test('renderSectionHeading - expanded', () => {
     role: AriaRoles.TreeItem,
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual(GetChevronVirtualDom.getChevronDownVirtualDom())
-  expect(result[2]).toEqual(VirtualDomHelpers.text('test heading'))
+  expect(result[1]).toStrictEqual(GetChevronVirtualDom.getChevronDownVirtualDom())
+  expect(result[2]).toStrictEqual(VirtualDomHelpers.text('test heading'))
 })
 
 test('renderSectionHeading - collapsed', () => {
@@ -58,7 +58,7 @@ test('renderSectionHeading - collapsed', () => {
     valueType: '',
   }
   const result = GetRunAndDebugRowSectionHeadingVirtualDom.renderSectionHeading(row, -1, 0)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaExpanded: false,
     ariaLevel: 1,
     ariaPosInSet: 1,
@@ -72,6 +72,6 @@ test('renderSectionHeading - collapsed', () => {
     role: AriaRoles.TreeItem,
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual(GetChevronVirtualDom.getChevronRightVirtualDom())
-  expect(result[2]).toEqual(VirtualDomHelpers.text('test heading'))
+  expect(result[1]).toStrictEqual(GetChevronVirtualDom.getChevronRightVirtualDom())
+  expect(result[2]).toStrictEqual(VirtualDomHelpers.text('test heading'))
 })

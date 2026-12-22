@@ -23,7 +23,7 @@ test('getOpenInfo', () => {
     },
   }
   const result = getOpenInfo(0, parsedScripts, item)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     columnIndex: 1,
     languageId: 'javascript',
     rowIndex: 1,

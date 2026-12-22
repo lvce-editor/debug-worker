@@ -15,7 +15,7 @@ test('getScopeExceptionRows', () => {
     valueType: '',
   }
   const result = getScopeExceptionRows(scope, 0, 0)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       description: '',
       expanded: false,

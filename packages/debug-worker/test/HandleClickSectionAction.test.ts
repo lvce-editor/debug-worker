@@ -14,7 +14,7 @@ test('should add watch expression when actionId is add-watch-expression', async 
   const state: RunAndDebugState = createDefaultState()
   const result = await handleClickSectionAction(state, InputName.AddWatchExpression)
   expect(result.watchExpressions).toHaveLength(1)
-  expect(result.watchExpressions[0]).toEqual({
+  expect(result.watchExpressions[0]).toStrictEqual({
     expression: '',
     isEditing: true,
     value: null,

@@ -27,7 +27,7 @@ test('saveState with hot reload preserves all state including focus and editing'
   }
   RunAndDebugStates.set(id, state, state)
   const result = saveState(id, SaveStateReasonHotReload)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     breakPointsExpanded: false,
     editingValue: 'a + b',
     focus: FocusDebugWatchInput,
@@ -61,7 +61,7 @@ test('saveState with window reload resets focus and editing state', () => {
   }
   RunAndDebugStates.set(id, state, state)
   const result = saveState(id, SaveStateReasonWindowReload)
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     breakPointsExpanded: false,
     editingValue: '',
     focus: 0,
@@ -89,7 +89,7 @@ test('saveState preserves expanded states in both cases', () => {
   RunAndDebugStates.set(id, state, state)
 
   const hotReloadResult = saveState(id, SaveStateReasonHotReload)
-  expect(hotReloadResult).toEqual({
+  expect(hotReloadResult).toStrictEqual({
     breakPointsExpanded: true,
     editingValue: '',
     focus: 0,
@@ -100,7 +100,7 @@ test('saveState preserves expanded states in both cases', () => {
   })
 
   const windowReloadResult = saveState(id, SaveStateReasonWindowReload)
-  expect(windowReloadResult).toEqual({
+  expect(windowReloadResult).toStrictEqual({
     breakPointsExpanded: true,
     editingValue: '',
     focus: 0,
@@ -131,7 +131,7 @@ test('saveState handles multiple watch expressions correctly', () => {
   RunAndDebugStates.set(id, state, state)
 
   const hotReloadResult = saveState(id, SaveStateReasonHotReload)
-  expect(hotReloadResult.watchExpressions).toEqual([
+  expect(hotReloadResult.watchExpressions).toStrictEqual([
     {
       expression: 'a + b',
       isEditing: true,
@@ -145,7 +145,7 @@ test('saveState handles multiple watch expressions correctly', () => {
   ])
 
   const windowReloadResult = saveState(id, SaveStateReasonWindowReload)
-  expect(windowReloadResult.watchExpressions).toEqual([
+  expect(windowReloadResult.watchExpressions).toStrictEqual([
     {
       expression: 'a + b',
       isEditing: false,

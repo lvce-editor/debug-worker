@@ -13,7 +13,7 @@ test('should return empty array when callStackVisible is false', () => {
     callStackVisible: false,
   }
   const rows = getRunAndDebugVisibleRowsCallStack(state, 0, 4, 0)
-  expect(rows).toEqual([])
+  expect(rows).toStrictEqual([])
 })
 
 test('should return collapsed call stack section when callStackExpanded is false', () => {
@@ -23,7 +23,7 @@ test('should return collapsed call stack section when callStackExpanded is false
     callStackVisible: true,
   }
   const rows = getRunAndDebugVisibleRowsCallStack(state, 0, 4, 0)
-  expect(rows).toEqual([
+  expect(rows).toStrictEqual([
     {
       description: '',
       expanded: false,
@@ -49,7 +49,7 @@ test('should return expanded call stack section with not paused message when cal
     callStackVisible: true,
   }
   const rows = getRunAndDebugVisibleRowsCallStack(state, 0, 4, 0)
-  expect(rows).toEqual([
+  expect(rows).toStrictEqual([
     {
       description: '',
       expanded: true,
@@ -106,7 +106,7 @@ test('should return expanded call stack section with callstack items and correct
     parsedScripts,
   }
   const rows = getRunAndDebugVisibleRowsCallStack(state, 0, 4, 0)
-  expect(rows[0]).toEqual({
+  expect(rows[0]).toStrictEqual({
     description: '',
     expanded: true,
     indent: 0,
@@ -120,7 +120,7 @@ test('should return expanded call stack section with callstack items and correct
     value: '',
     valueType: '',
   })
-  expect(rows[1]).toEqual({
+  expect(rows[1]).toStrictEqual({
     description: 'main.js:11',
     expanded: false,
     hasArrow: true,
@@ -135,7 +135,7 @@ test('should return expanded call stack section with callstack items and correct
     value: '',
     valueType: '',
   })
-  expect(rows[2]).toEqual({
+  expect(rows[2]).toStrictEqual({
     description: 'helper.js:6',
     expanded: false,
     hasArrow: false,

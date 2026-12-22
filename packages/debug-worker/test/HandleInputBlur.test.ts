@@ -28,7 +28,7 @@ test('should update watch expression with value on blur', async () => {
   }
   const result = await handleInputBlur(stateWithValue)
   expect(result.watchExpressions).toHaveLength(1)
-  expect(result.watchExpressions[0]).toEqual({
+  expect(result.watchExpressions[0]).toStrictEqual({
     expression: 'x + y',
     isEditing: false,
     value: null,

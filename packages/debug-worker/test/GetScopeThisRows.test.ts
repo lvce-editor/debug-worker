@@ -15,7 +15,7 @@ test('getScopeThisRows', () => {
     valueType: 'string',
   }
   const result = getScopeThisRows(scope, 0, 0)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       description: '',
       expanded: false,

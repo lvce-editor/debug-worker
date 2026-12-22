@@ -31,7 +31,7 @@ test('setPauseOnExceptions - success', async () => {
 
   const result = await setPauseOnExceptions(state, value)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     exceptionBreakPoints: value,
   })

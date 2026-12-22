@@ -12,7 +12,7 @@ test('getRunAndDebugVisibleRowsScope returns collapsed section when scopeExpande
   const state: RunAndDebugState = createDefaultState()
   const rows = getRunAndDebugVisibleRowsScope(state, 0, 4, 0)
   expect(rows).toHaveLength(1)
-  expect(rows[0]).toEqual({
+  expect(rows[0]).toStrictEqual({
     description: '',
     expanded: false,
     indent: 0,
@@ -37,7 +37,7 @@ test.skip('getRunAndDebugVisibleRowsScope returns not paused message when scopeE
   }
   const rows = getRunAndDebugVisibleRowsScope(state, 0, 4, 0)
   expect(rows).toHaveLength(2)
-  expect(rows[0]).toEqual({
+  expect(rows[0]).toStrictEqual({
     description: '',
     expanded: true,
     indent: 0,
@@ -51,7 +51,7 @@ test.skip('getRunAndDebugVisibleRowsScope returns not paused message when scopeE
     value: '',
     valueType: '',
   })
-  expect(rows[1]).toEqual({
+  expect(rows[1]).toStrictEqual({
     description: '',
     expanded: false,
     indent: 0,
@@ -83,7 +83,7 @@ test('getRunAndDebugVisibleRowsScope returns scope items when scopeExpanded is t
     scopeExpanded: true,
   }
   const rows = getRunAndDebugVisibleRowsScope(state, 0, 4, 0)
-  expect(rows[0]).toEqual({
+  expect(rows[0]).toStrictEqual({
     description: '',
     expanded: true,
     indent: 0,
