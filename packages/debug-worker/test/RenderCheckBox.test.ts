@@ -21,15 +21,17 @@ test('renderCheckBox', () => {
   }
   const result = renderCheckBox(row, -1, 0)
   expect(result).toHaveLength(4)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     ariaLevel: 2,
+    ariaPosInSet: undefined,
+    ariaSetSize: undefined,
     childCount: 2,
     className: expect.any(String),
     'data-index': 0,
     role: AriaRoles.TreeItem,
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     checked: true,
     childCount: 0,
     id: 'test-name',
@@ -38,13 +40,13 @@ test('renderCheckBox', () => {
     onChange: DomEventListenerFunctions.HandleClickCheckBox,
     type: VirtualDomElements.Input,
   })
-  expect(result[2]).toEqual({
+  expect(result[2]).toStrictEqual({
     childCount: 1,
     className: ClassNames.InputLabel,
     htmlFor: 'test-name',
     type: VirtualDomElements.Label,
   })
-  expect(result[3]).toEqual({
+  expect(result[3]).toStrictEqual({
     childCount: 0,
     text: 'test',
     type: 12,

@@ -12,7 +12,7 @@ import * as InputName from '../src/parts/InputName/InputName.ts'
 test.skip('should return watch section with default state', () => {
   const state: RunAndDebugState = createDefaultState()
   const rows = getRunAndDebugVisibleRows(state)
-  expect(rows[0]).toEqual({
+  expect(rows[0]).toStrictEqual({
     actions: [],
     description: '',
     expanded: false,
@@ -31,7 +31,7 @@ test.skip('should return watch section with default state', () => {
 test('should return breakpoints section with default state', () => {
   const state: RunAndDebugState = createDefaultState()
   const rows = getRunAndDebugVisibleRows(state)
-  expect(rows[1]).toEqual({
+  expect(rows[1]).toStrictEqual({
     description: '',
     expanded: false,
     indent: 0,
@@ -55,7 +55,7 @@ test('should return expanded breakpoints section with all exceptions', () => {
     exceptionBreakPoints: ExceptionBreakPoints.All,
   }
   const rows = getRunAndDebugVisibleRows(state)
-  expect(rows[1]).toEqual({
+  expect(rows[1]).toStrictEqual({
     description: '',
     expanded: true,
     indent: 0,
@@ -69,7 +69,7 @@ test('should return expanded breakpoints section with all exceptions', () => {
     value: '',
     valueType: '',
   })
-  expect(rows[2]).toEqual({
+  expect(rows[2]).toStrictEqual({
     description: '',
     expanded: true,
     indent: 0,
@@ -83,7 +83,7 @@ test('should return expanded breakpoints section with all exceptions', () => {
     value: '',
     valueType: '',
   })
-  expect(rows[3]).toEqual({
+  expect(rows[3]).toStrictEqual({
     description: '',
     expanded: false,
     indent: 0,
@@ -102,7 +102,7 @@ test('should return expanded breakpoints section with all exceptions', () => {
 test('should return scope section with default state', () => {
   const state: RunAndDebugState = createDefaultState()
   const rows = getRunAndDebugVisibleRows(state)
-  expect(rows[2]).toEqual({
+  expect(rows[2]).toStrictEqual({
     description: '',
     expanded: false,
     indent: 0,
@@ -125,7 +125,7 @@ test.skip('should return expanded scope section with not paused message', () => 
     scopeExpanded: true,
   }
   const rows = getRunAndDebugVisibleRows(state)
-  expect(rows[2]).toEqual({
+  expect(rows[2]).toStrictEqual({
     description: '',
     expanded: true,
     indent: 0,
@@ -139,7 +139,7 @@ test.skip('should return expanded scope section with not paused message', () => 
     value: '',
     valueType: '',
   })
-  expect(rows[3]).toEqual({
+  expect(rows[3]).toStrictEqual({
     description: '',
     expanded: false,
     indent: 0,
@@ -158,7 +158,7 @@ test.skip('should return expanded scope section with not paused message', () => 
 test('should return call stack section with default state', () => {
   const state: RunAndDebugState = createDefaultState()
   const rows = getRunAndDebugVisibleRows(state)
-  expect(rows[3]).toEqual({
+  expect(rows[3]).toStrictEqual({
     description: '',
     expanded: false,
     indent: 0,
@@ -180,7 +180,7 @@ test('should return expanded call stack section with not paused message', () => 
     callStackExpanded: true,
   }
   const rows = getRunAndDebugVisibleRows(state)
-  expect(rows[3]).toEqual({
+  expect(rows[3]).toStrictEqual({
     description: '',
     expanded: true,
     indent: 0,
@@ -194,7 +194,7 @@ test('should return expanded call stack section with not paused message', () => 
     value: '',
     valueType: '',
   })
-  expect(rows[4]).toEqual({
+  expect(rows[4]).toStrictEqual({
     description: '',
     expanded: false,
     indent: 0,

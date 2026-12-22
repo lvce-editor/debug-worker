@@ -22,7 +22,7 @@ test('renderInputField', () => {
     valueType: '',
   }
   const result = renderInputField(row, -1, 0)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       ariaLevel: 2,
       childCount: 1,

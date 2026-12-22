@@ -4,12 +4,12 @@ import { restoreWatchExpressions } from '../src/parts/RestoreWatchExpressions/Re
 
 test('restoreWatchExpressions with empty object returns empty array', () => {
   const result = restoreWatchExpressions({})
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('restoreWatchExpressions with non-array watchExpressions returns empty array', () => {
   const result = restoreWatchExpressions({ watchExpressions: 'not an array' })
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test.skip('restoreWatchExpressions with array of expressions returns restored expressions', () => {
@@ -34,15 +34,15 @@ test.skip('restoreWatchExpressions with array of expressions returns restored ex
     },
   ]
   const result = restoreWatchExpressions(input)
-  expect(result).toEqual(expected)
+  expect(result).toStrictEqual(expected)
 })
 
 test('restoreWatchExpressions with null returns empty array', () => {
   const result = restoreWatchExpressions(null)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('restoreWatchExpressions with undefined returns empty array', () => {
   const result = restoreWatchExpressions(undefined)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })

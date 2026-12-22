@@ -12,7 +12,7 @@ test('handleScriptParsed adds parsed script to state', () => {
     url: 'file:///test.js',
   }
   const newState = handleScriptParsed(state, parsedScript)
-  expect(newState.parsedScripts['test-script']).toEqual(parsedScript)
+  expect(newState.parsedScripts['test-script']).toStrictEqual(parsedScript)
 })
 
 test('handleScriptParsed preserves existing parsed scripts', () => {
@@ -29,6 +29,6 @@ test('handleScriptParsed preserves existing parsed scripts', () => {
   }
   const stateWithExisting = handleScriptParsed(state, existingScript)
   const finalState = handleScriptParsed(stateWithExisting, newScript)
-  expect(finalState.parsedScripts['existing-script']).toEqual(existingScript)
-  expect(finalState.parsedScripts['new-script']).toEqual(newScript)
+  expect(finalState.parsedScripts['existing-script']).toStrictEqual(existingScript)
+  expect(finalState.parsedScripts['new-script']).toStrictEqual(newScript)
 })

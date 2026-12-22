@@ -41,13 +41,13 @@ test('should return cached value if available', async () => {
     'test-object-id': [cachedScope],
   }
   const result = await getInnerChildScopeChain(cache, 'debug-id', 'test-object-id', 0, 100)
-  expect(result).toEqual([cachedScope])
+  expect(result).toStrictEqual([cachedScope])
 })
 
 test('should get properties and create scope chain', async () => {
   const cache = {}
   const result = await getInnerChildScopeChain(cache, 'debug-id', 'object-id', 0, 100)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       flags: 0,
       indent: 10,

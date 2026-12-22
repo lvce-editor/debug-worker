@@ -6,7 +6,7 @@ import * as RunAndDebugStates from '../src/parts/RunAndDebugStates/RunAndDebugSt
 
 test('returns empty highlight when state does not exist', () => {
   const highlight = getHighlight(1)
-  expect(highlight).toEqual({
+  expect(highlight).toStrictEqual({
     columnIndex: 0,
     rowIndex: 0,
     uri: '',
@@ -16,7 +16,7 @@ test('returns empty highlight when state does not exist', () => {
 test('returns empty highlight when call stack is empty', () => {
   createDefaultState(1)
   const highlight = getHighlight(1)
-  expect(highlight).toEqual({
+  expect(highlight).toStrictEqual({
     columnIndex: 0,
     rowIndex: 0,
     uri: '',
@@ -52,7 +52,7 @@ test('returns highlight from top of call stack', () => {
   }
   RunAndDebugStates.set(1, newState, newState)
   const highlight = getHighlight(1)
-  expect(highlight).toEqual({
+  expect(highlight).toStrictEqual({
     columnIndex: 5,
     rowIndex: 10,
     uri: 'file:///test.ts',

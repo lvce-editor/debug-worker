@@ -86,7 +86,7 @@ test.skip('getPausedInfo2', async () => {
 
   try {
     const result = await getPausedInfo2(mockDebugId, maxDescriptionLength)
-    expect(result).toEqual({
+    expect(result).toStrictEqual({
       callFrameId: 'frame1',
       callStack: ['stack1'],
       expandedIds: ['scope1'],

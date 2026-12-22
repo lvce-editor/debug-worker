@@ -3,7 +3,7 @@ import { getCallStack } from '../src/parts/GetCallStack/GetCallStack.ts'
 
 test('getCallStack - returns empty array for empty input', () => {
   const result = getCallStack([])
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getCallStack - transforms call frames correctly', () => {
@@ -15,7 +15,7 @@ test('getCallStack - transforms call frames correctly', () => {
   ]
 
   const result = getCallStack(callFrames)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { functionLocation: firstLocation, functionName: 'testFunction', location: firstLocation },
     { functionLocation: secondLocation, functionName: '(anonymous)', location: secondLocation },
   ])

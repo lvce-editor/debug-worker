@@ -18,7 +18,7 @@ test('createScriptMap', () => {
 
   const result = createScriptMap(scripts)
 
-  expect(result).toEqual({
+  expect({ ...result }).toStrictEqual({
     script1: scripts[0],
     script2: scripts[1],
   })
@@ -28,5 +28,5 @@ test('createScriptMap', () => {
 
 test('createScriptMap - empty array', () => {
   const result = createScriptMap([])
-  expect(result).toEqual({})
+  expect({ ...result }).toStrictEqual({})
 })

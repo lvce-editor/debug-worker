@@ -11,7 +11,6 @@ export const test: Test = async ({ Command, expect, Extension, FileSystem, Locat
   const tmpDir = await FileSystem.getTmpDir()
   const extensionUrl = new URL(`../fixtures/${name}`, import.meta.url).href
   await Extension.addWebExtension(extensionUrl)
-  // eslint-disable-next-line e2e/prefer-typed-api -- Workspace.setUri is not typed in the pinned @lvce-editor/test-with-playwright 12.x
   await Command.execute('Workspace.setUri', tmpDir)
 
   // act

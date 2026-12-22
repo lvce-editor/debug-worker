@@ -70,7 +70,7 @@ test('expandScopeChain', async () => {
 
   const result = await expandScopeChain(state, expandedIds, scopeChain, element, index, debugId, 0)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     ...state,
     expandedIds: ['id1', 'scope2'],
     focus: expect.anything(),

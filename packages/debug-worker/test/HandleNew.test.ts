@@ -32,7 +32,7 @@ test.skip('handleNew calls addWatchExpression when selected row is a watch expre
   }
   const result = await handleNew(stateWithSelection)
   expect(result.watchExpressions).toHaveLength(2)
-  expect(result.watchExpressions[1]).toEqual({
+  expect(result.watchExpressions[1]).toStrictEqual({
     expression: '',
     isEditing: true,
     value: null,

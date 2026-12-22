@@ -22,5 +22,5 @@ test('evaluateWatchExpression', async () => {
   setExtensionHostProviderMock(mockRpc.invoke)
   const expression = 'x + y'
   const result = await evaluateWatchExpression(123, 456, expression)
-  expect(result).toEqual({ result: 'evaluated result' })
+  expect(result).toStrictEqual({ result: 'evaluated result' })
 })

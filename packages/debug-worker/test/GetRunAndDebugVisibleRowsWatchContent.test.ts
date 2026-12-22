@@ -8,7 +8,7 @@ import * as InputName from '../src/parts/InputName/InputName.ts'
 test('getRunAndDebugVisibleRowsWatchContent - empty expressions', () => {
   const watchExpressions: readonly WatchExpression[] = []
   const result = getRunAndDebugVisibleRowsWatchContent(watchExpressions, 0)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       description: '',
       expanded: false,
@@ -40,7 +40,7 @@ test('getRunAndDebugVisibleRowsWatchContent - with expressions', () => {
     },
   ]
   const result = getRunAndDebugVisibleRowsWatchContent(watchExpressions, 0)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       description: '',
       expanded: false,
@@ -81,7 +81,7 @@ test('getRunAndDebugVisibleRowsWatchContent - with editing expression', () => {
     },
   ]
   const result = getRunAndDebugVisibleRowsWatchContent(watchExpressions, 0)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       description: '',
       expanded: false,
@@ -113,7 +113,7 @@ test('getRunAndDebugVisibleRowsWatchContent - with null/undefined values', () =>
     },
   ]
   const result = getRunAndDebugVisibleRowsWatchContent(watchExpressions, 0)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       description: '',
       expanded: false,

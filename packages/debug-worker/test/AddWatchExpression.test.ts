@@ -7,7 +7,7 @@ test('addWatchExpression', async () => {
   const state: RunAndDebugState = createDefaultState()
   const newState = await addWatchExpression(state, 'x + y')
   expect(newState.watchExpressions).toHaveLength(1)
-  expect(newState.watchExpressions[0]).toEqual({
+  expect(newState.watchExpressions[0]).toStrictEqual({
     expression: 'x + y',
     isEditing: true,
     value: null,

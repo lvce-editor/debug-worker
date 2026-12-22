@@ -27,7 +27,7 @@ test('should render watch expression', () => {
     valueType: '',
   }
   const result = renderWatchExpression(row, -1, 0)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 4,
       className: ClassNames.DebugRow,

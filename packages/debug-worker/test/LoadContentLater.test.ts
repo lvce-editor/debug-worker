@@ -22,7 +22,7 @@ test('loadContentLater shows missing debug provider message', async () => {
 
   expect(result.debugState).toBe(DebugState.MissingProvider)
   expect(result.debugProviderMessage).toBe(DebugStrings.noDebugProviderFound('node-debug'))
-  expect(result.visibleRows).toEqual([
+  expect(result.visibleRows).toStrictEqual([
     {
       description: '',
       expanded: false,

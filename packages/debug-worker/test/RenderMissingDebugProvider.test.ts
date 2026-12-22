@@ -25,7 +25,7 @@ test('renderMissingDebugProvider', () => {
 
   const result = renderMissingDebugProvider(row)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: 'MissingDebugProvider',

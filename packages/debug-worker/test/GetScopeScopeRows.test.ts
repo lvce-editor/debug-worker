@@ -16,7 +16,7 @@ test('getScopeScopeRows', () => {
     valueType: '',
   }
   const result = getScopeScopeRows(scope, 2, 2)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       description: '',
       expanded: true,

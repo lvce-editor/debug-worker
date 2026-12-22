@@ -10,7 +10,7 @@ test.skip('renderFocus - with focus', () => {
     uid: 1,
   }
   const result = renderFocus(state, state)
-  expect(result).toEqual(['Viewlet.focusElementByName', 1, '[data-focus="1"]'])
+  expect(result).toStrictEqual(['Viewlet.focusElementByName', 1, '[data-focus="1"]'])
 })
 
 test('renderFocus - without focus', () => {
@@ -20,5 +20,5 @@ test('renderFocus - without focus', () => {
     uid: 1,
   }
   const result = renderFocus(state, state)
-  expect(result).toEqual(['Viewlet.focusElementByName', 1, ''])
+  expect(result).toStrictEqual(['Viewlet.focusElementByName', 1, ''])
 })

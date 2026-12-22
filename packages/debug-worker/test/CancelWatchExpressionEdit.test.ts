@@ -31,7 +31,7 @@ test('should not remove non-empty watch expressions', () => {
 
   const result = cancelWatchExpressionEdit(stateWithExpressions)
   expect(result.watchExpressions).toHaveLength(1)
-  expect(result.watchExpressions[0]).toEqual({
+  expect(result.watchExpressions[0]).toStrictEqual({
     expression: 'x + y',
     isEditing: false,
     value: null,

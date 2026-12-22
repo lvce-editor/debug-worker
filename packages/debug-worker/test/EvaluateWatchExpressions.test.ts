@@ -26,7 +26,7 @@ test('evaluateWatchExpressions - all succeed', async () => {
     { expression: 'x * y', isEditing: false, value: null },
   ]
   const result = await evaluateWatchExpressions(debugId, callFrameId, watchExpressions)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { expression: 'a + b', isEditing: false, value: 'result:a + b' },
     { expression: 'x * y', isEditing: false, value: 'result:x * y' },
   ])
@@ -55,7 +55,7 @@ test('evaluateWatchExpressions - one fails', async () => {
     { expression: 'fail', isEditing: false, value: null },
   ]
   const result = await evaluateWatchExpressions(debugId, callFrameId, watchExpressions)
-  expect(result[0]).toEqual({ expression: 'ok', isEditing: false, value: 'result:ok' })
-  expect(result[1]).toEqual({ expression: 'fail', isEditing: false, value: null })
+  expect(result[0]).toStrictEqual({ expression: 'ok', isEditing: false, value: 'result:ok' })
+  expect(result[1]).toStrictEqual({ expression: 'fail', isEditing: false, value: null })
   spy.mockRestore()
 })

@@ -8,7 +8,7 @@ test('should update editingValue', () => {
   const state: RunAndDebugState = createDefaultState()
   const stateWithEditingValue: RunAndDebugState = handleWatchValueChange(state, 'x + y')
   expect(stateWithEditingValue.editingValue).toBe('x + y')
-  expect(stateWithEditingValue.watchExpressions).toEqual(state.watchExpressions)
+  expect(stateWithEditingValue.watchExpressions).toStrictEqual(state.watchExpressions)
 })
 
 test('should not change watchExpressions', async () => {
@@ -16,5 +16,5 @@ test('should not change watchExpressions', async () => {
   const stateWithExpression: RunAndDebugState = await addWatchExpression(state, 'a + b')
   const stateWithEditingValue: RunAndDebugState = handleWatchValueChange(stateWithExpression, 'x + y')
   expect(stateWithEditingValue.editingValue).toBe('x + y')
-  expect(stateWithEditingValue.watchExpressions).toEqual(stateWithExpression.watchExpressions)
+  expect(stateWithEditingValue.watchExpressions).toStrictEqual(stateWithExpression.watchExpressions)
 })

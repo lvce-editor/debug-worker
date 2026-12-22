@@ -20,7 +20,7 @@ test('handleClickSectionBreakPoints toggles breakPointsExpanded from true to fal
 test('handleClickSectionBreakPoints preserves other state properties', () => {
   const state: RunAndDebugState = createDefaultState()
   const newState = handleClickSectionBreakPoints(state)
-  expect(newState).toEqual({
+  expect(newState).toStrictEqual({
     ...state,
     breakPointsExpanded: !state.breakPointsExpanded,
     focus: expect.anything(),

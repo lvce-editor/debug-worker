@@ -9,7 +9,7 @@ const mockEvent = `onDebug:${mockDebugId}`
 const setMockExtensionHost = (expectedMethod: string, expectedParams: readonly unknown[], result: unknown): void => {
   const mockExtensionHost = createTestRpc({
     invoke: (method: string, ...params: readonly unknown[]) => {
-      expect([method, ...params]).toEqual(['Extensions.executeProvidersByEvent', mockEvent, expectedMethod, ...expectedParams])
+      expect([method, ...params]).toStrictEqual(['Extensions.executeProvidersByEvent', mockEvent, expectedMethod, ...expectedParams])
       return [result]
     },
   })
@@ -19,7 +19,7 @@ const setMockExtensionHost = (expectedMethod: string, expectedParams: readonly u
 test('listProcesses', async () => {
   const mockProcesses = [{ id: 1 }, { id: 2 }]
   setMockExtensionHost('ExtensionHostDebug.listProcesses', [mockDebugId], mockProcesses)
-  await expect(ExtensionHostDebug.listProcesses(mockDebugId)).resolves.toEqual(mockProcesses)
+  await expect(ExtensionHostDebug.listProcesses(mockDebugId)).resolves.toStrictEqual(mockProcesses)
 })
 
 test.each([
@@ -32,25 +32,25 @@ test.each([
 ] as const)('%s routes through executeProvidersByEvent', async (name, execute, expectedMethod) => {
   const mockResult = { name }
   setMockExtensionHost(expectedMethod, [mockDebugId], mockResult)
-  await expect(execute(mockDebugId)).resolves.toEqual(mockResult)
+  await expect(execute(mockDebugId)).resolves.toStrictEqual(mockResult)
 })
 
 test('setPauseOnExceptions', async () => {
   const mockResult = { status: 'updated' }
   setMockExtensionHost('ExtensionHostDebug.setPauseOnExceptions', [mockDebugId, true], mockResult)
-  await expect(ExtensionHostDebug.setPauseOnExceptions(mockDebugId, true)).resolves.toEqual(mockResult)
+  await expect(ExtensionHostDebug.setPauseOnExceptions(mockDebugId, true)).resolves.toStrictEqual(mockResult)
 })
 
 test('getProperties', async () => {
   const mockProperties = [{ name: 'prop1', value: 'value1' }]
   setMockExtensionHost('ExtensionHostDebug.getProperties', [mockDebugId, 'obj-123'], mockProperties)
-  await expect(ExtensionHostDebug.getProperties(mockDebugId, 'obj-123')).resolves.toEqual(mockProperties)
+  await expect(ExtensionHostDebug.getProperties(mockDebugId, 'obj-123')).resolves.toStrictEqual(mockProperties)
 })
 
 test('evaluate', async () => {
   const mockResult = { result: 42 }
   setMockExtensionHost('ExtensionHostDebug.evaluate', [mockDebugId, 'x + y', 'frame-123'], mockResult)
-  await expect(ExtensionHostDebug.evaluate(mockDebugId, 'x + y', 'frame-123')).resolves.toEqual(mockResult)
+  await expect(ExtensionHostDebug.evaluate(mockDebugId, 'x + y', 'frame-123')).resolves.toStrictEqual(mockResult)
 })
 
 test('getScriptSource', async () => {

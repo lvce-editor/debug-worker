@@ -9,7 +9,7 @@ test('handleClickWatchExpressionDelete removes the correct watch expression', as
   const stateWithExpressions: RunAndDebugState = await addWatchExpression(await addWatchExpression(state, 'x + y'), 'a + b')
   const newState = await handleClickWatchExpressionDelete(stateWithExpressions, '0')
   expect(newState.watchExpressions).toHaveLength(1)
-  expect(newState.watchExpressions[0]).toEqual({
+  expect(newState.watchExpressions[0]).toStrictEqual({
     expression: 'a + b',
     isEditing: true,
     value: null,
