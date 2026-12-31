@@ -5,13 +5,13 @@ export const name = 'sample.debug-provider-scope-accessibility'
 // Skip reason: Requires the integrated debugger and its sample debug-provider extension.
 export const skip = 1
 
-export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, SideBar }) => {
+export const test: Test = async ({ expect, Extension, FileSystem, Locator, SideBar, Workspace }) => {
   // arrange
   await SideBar.open('Explorer')
   const tmpDir = await FileSystem.getTmpDir()
   const extensionUrl = new URL(`../fixtures/${name}`, import.meta.url).href
-  await Extension.addWebExtension(extensionUrl)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await using _extension = await Extension.addWebExtension(extensionUrl)
+  await Workspace.setUri(tmpDir)
 
   // act
   await SideBar.open('Run And Debug')
