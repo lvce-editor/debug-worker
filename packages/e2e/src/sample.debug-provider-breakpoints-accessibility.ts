@@ -5,11 +5,11 @@ export const name = 'sample.debug-provider-breakpoints-accessibility'
 // Skip reason: Requires the integrated debugger and its sample debug-provider extension.
 export const skip = 1
 
-export const test: Test = async ({ Command, expect, Extension, FileSystem, Locator, SideBar }) => {
+export const test: Test = async ({ expect, Extension, FileSystem, Locator, SideBar, Workspace }) => {
   // arrange
   const tmpDir = await FileSystem.getTmpDir()
-  await Extension.addWebExtension(new URL(`../fixtures/${name}`, import.meta.url).href)
-  await Command.execute('Workspace.setUri', tmpDir)
+  await using _extension = await Extension.addWebExtension(new URL(`../fixtures/${name}`, import.meta.url).href)
+  await Workspace.setUri(tmpDir)
 
   // act
   await SideBar.open('Run And Debug')
